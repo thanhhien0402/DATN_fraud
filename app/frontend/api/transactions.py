@@ -1,7 +1,11 @@
 
+import os
 import requests
 
-API_BASE_URL = "https://banksim-fraud-backend.onrender.com"
+API_BASE_URL = os.getenv(
+    "API_BASE_URL",
+    "https://banksim-fraud-backend.onrender.com"
+).rstrip("/")
 
 
 def get_auth_headers(token: str):
@@ -117,3 +121,42 @@ def predict_transaction(token: str, transaction_data: dict):
     except requests.exceptions.RequestException as error:
         return {"error": f"Lỗi kết nối: {error}"}
 
+
+def get_merchants(token: str):
+    """Lấy danh sách Merchant từ bộ Encoder đã huấn luyện."""
+
+    url = f"{API_BASE_URL}/transactions/merchants"
+
+    try:
+        response = requests.get(
+            url,
+            headers=get_auth_headers(token),
+            timeout=15
+        )
+
+        if response.status_code == 200:
+            return response.json()
+
+        if response.status_code == 401:
+            return {
+                "error": "Phiên đăng nhập đã hết hạn."
+            }
+
+        return {
+            "error": f"Lỗi lấy danh sách Merchant: HTTP {response.status_code}"
+        }
+
+    except requests.exceptions.ConnectionError:
+        return {
+            "error": "Không thể kết nối đến Backend FastAPI."
+        }
+
+    except requests.exceptions.Timeout:
+        return {
+            "error": "Máy chủ phản hồi quá thời gian chờ."
+        }
+
+    except requests.exceptions.RequestException as error:
+        return {
+            "error": f"Lỗi kết nối: {error}"
+        }

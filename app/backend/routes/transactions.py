@@ -28,8 +28,7 @@ from app.backend.schemas import (
 from app.backend.dependencies import get_current_user
 from app.backend.model_loader import load_xgboost_artifacts
 from app.backend.prediction_service import predict_transaction
-
-
+from app.backend.preprocessing import validate_transaction
 router = APIRouter(
     prefix="/transactions",
     tags=["Transactions"]
@@ -57,6 +56,14 @@ def create_transaction(
 ):
     transaction_dict = transaction_data.model_dump()
     transaction_dict["amount"] = float(transaction_dict["amount"])
+        # Kiểm tra dữ liệu đầu vào theo Encoder đã huấn luyện
+    try:
+        validate_transaction(transaction_dict, encoder)
+    except ValueError as error:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=str(error)
+        ) from error
 
     try:
         new_transaction = Transaction(
@@ -79,8 +86,9 @@ def create_transaction(
             model=model,
             encoder=encoder,
             model_features=model_features,
-            threshold=threshold
-        )
+            threshold=threshold,
+            include_explanation=True
+)
 
         new_prediction = Prediction(
             transaction_id=new_transaction.id,
@@ -99,7 +107,8 @@ def create_transaction(
             "transaction": new_transaction,
             "fraud_probability": prediction_result["fraud_probability"],
             "predicted_label": prediction_result["predicted_label"],
-            "threshold": prediction_result["threshold"]
+            "threshold": prediction_result["threshold"],
+            "explanation": prediction_result.get("explanation")
         }
 
     except Exception:
@@ -203,7 +212,23 @@ def get_transaction_statistics(
         "total_batches": total_batches or 0
     }
 
+@router.get("/merchants")
+def get_merchants(
+    current_user: User = Depends(get_current_user)
+):
+    merchant_index = list(
+        encoder.feature_names_in_
+    ).index("merchant")
 
+    merchants = [
+        str(value).strip("'")
+        for value in encoder.categories_[merchant_index]
+    ]
+
+    return {
+        "total": len(merchants),
+        "merchants": merchants
+    }
 # =========================================================
 # 4. GET TRANSACTION DETAIL
 # GET /transactions/{transaction_id}

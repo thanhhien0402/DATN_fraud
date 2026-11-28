@@ -1,7 +1,11 @@
 
+import os
 import requests
 
-API_BASE_URL = "https://banksim-fraud-backend.onrender.com"
+API_BASE_URL = os.getenv(
+    "API_BASE_URL",
+    "https://banksim-fraud-backend.onrender.com"
+).rstrip("/")
 
 
 def login_user(username: str, password: str):

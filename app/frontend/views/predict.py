@@ -3,7 +3,7 @@ import math
 
 import streamlit as st
 
-from api.transactions import predict_transaction
+from api.transactions import predict_transaction, get_merchants
 
 
 # =========================================================
@@ -488,6 +488,99 @@ def _section(title: str, caption: str = ""):
 # =========================================================
 # PAGE
 # =========================================================
+def _format_probability(value):
+    percent = value * 100
+    if 0 < percent < 0.01:
+        return "nhỏ hơn 0,01%"
+    if 99.99 < percent < 100:
+        return "lớn hơn 99,99%"
+    return f"{percent:.2f}%".replace(".", ",")
+
+
+def _render_shap(explanation, probability, threshold, label):
+    _section("Giải thích kết quả dự đoán", "Các yếu tố ảnh hưởng đến quyết định của mô hình XGBoost.")
+    if not isinstance(explanation, dict):
+        st.info("Chưa có dữ liệu giải thích cho giao dịch này.")
+        return
+
+    def readable_value(key, value):
+        value = str(value).strip("'")
+        if key == "amount":
+            return f"{float(value):,.2f}".translate(str.maketrans(",.", ".,"))
+        if key == "step":
+            return f"Step {value}"
+        mapping = {"age": AGE_LABELS, "gender": GENDER_LABELS, "category": CATEGORY_LABELS}.get(key, {})
+        text = mapping.get(value, value)
+        return text.split("(", 1)[1].rstrip(")") if "(" in text else text
+
+    try:
+        rows = [(f["feature"], str(f["feature_label"]), readable_value(f["feature"], f["feature_value"]), float(f["shap_value"])) for f in explanation["features"]]
+        if len(rows) != 6 or {r[0] for r in rows} != {"step", "amount", "age", "gender", "merchant", "category"} or not all(math.isfinite(r[3]) for r in rows):
+            raise ValueError("Invalid SHAP data")
+        rows.sort(key=lambda r: abs(r[3]), reverse=True)
+    except (KeyError, TypeError, ValueError, OverflowError):
+        st.warning("Dữ liệu giải thích không hợp lệ.")
+        return
+
+    positive = [r for r in rows if r[3] > 0]
+    negative = [r for r in rows if r[3] < 0]
+    neutral = [r for r in rows if r[3] == 0]
+    def names(group):
+        labels = [r[1].lower() for r in group]
+        return " và ".join(labels) if len(labels) <= 2 else ", ".join(labels[:-1]) + " và " + labels[-1]
+
+    def group_html(group, direction, color, heading):
+        items = []
+        for index, (key, name, value, score) in enumerate(group):
+            rank = 1 + sum(abs(r[3]) > abs(score) for r in rows)
+            tied = sum(abs(r[3]) == abs(score) for r in rows) > 1
+            if rank == 1:
+                detail = ("Đồng hạng ảnh hưởng lớn nhất" if tied else "Là yếu tố có mức độ ảnh hưởng lớn nhất") + f" trong sáu yếu tố, góp phần làm {direction} điểm dự đoán gian lận."
+            elif rank == 2:
+                detail = ("Đồng hạng ảnh hưởng thứ hai" if tied else "Có mức độ ảnh hưởng lớn thứ hai") + f", góp phần làm {direction} điểm dự đoán gian lận."
+            elif len(group) > 1 and index == len(group)-1 and abs(score) < abs(group[index-1][3]):
+                detail = f"Có tác động làm {direction} điểm dự đoán gian lận, với mức ảnh hưởng nhỏ nhất trong nhóm này."
+            elif index > 0 and abs(score) < abs(group[index-1][3]):
+                detail = f"Cũng góp phần làm {direction} điểm dự đoán gian lận, nhưng ảnh hưởng thấp hơn {group[index-1][1].lower()}."
+            else:
+                detail = f"Có tác động làm {direction} điểm dự đoán gian lận trong giao dịch này."
+            items.append(f'<li style="margin:8px 0"><b>{_esc(name)} ({_esc(value)}):</b> {_esc(detail)}</li>')
+        content = '<ul style="padding-left:24px;margin:8px 0">' + ''.join(items) + '</ul>' if items else '<p>Không có yếu tố nào thuộc nhóm này.</p>'
+        return f'<div style="margin-top:18px"><b style="color:{color}">{heading}</b>{content}</div>'
+
+    fraud = label == 1
+    title = "Tại sao giao dịch này có dấu hiệu gian lận?" if fraud else "Tại sao giao dịch này được phân loại là bình thường?"
+    pos_sum = math.fsum(r[3] for r in positive)
+    neg_sum = -math.fsum(r[3] for r in negative)
+    if pos_sum > neg_sum:
+        balance = "Tổng tác động theo hướng tăng điểm dự đoán gian lận lớn hơn tổng tác động theo hướng giảm."
+        if positive:
+            balance += f" Trong nhóm làm tăng, {names([r for r in positive if abs(r[3]) == abs(positive[0][3])])} có ảnh hưởng mạnh nhất."
+    elif neg_sum > pos_sum:
+        balance = "Tổng tác động theo hướng giảm điểm dự đoán gian lận lớn hơn tổng tác động theo hướng tăng."
+        if negative:
+            balance += f" Trong nhóm làm giảm, {names([r for r in negative if abs(r[3]) == abs(negative[0][3])])} có ảnh hưởng mạnh nhất."
+    else:
+        balance = "Các đóng góp tăng và giảm điểm dự đoán cân bằng nhau."
+    comparison = "đạt hoặc vượt" if probability >= threshold else "thấp hơn"
+    conclusion = (balance + " Khi kết hợp các đóng góp này với điểm cơ sở của mô hình, "
+        + f"xác suất mô hình dự đoán giao dịch thuộc nhóm gian lận là {_format_probability(probability)}, {comparison} ngưỡng phân loại {_format_probability(threshold)}. "
+        + ("Vì vậy, hệ thống phân loại giao dịch có dấu hiệu gian lận và khuyến nghị kiểm tra thêm trước khi đưa ra quyết định xử lý." if fraud else "Vì vậy, hệ thống phân loại giao dịch là bình thường. Tuy nhiên, kết quả này không bảo đảm giao dịch hoàn toàn an toàn."))
+    neutral_html = ""
+    if neutral:
+        neutral_names = ", ".join(f"{r[1]} ({r[2]})" for r in neutral)
+        neutral_html = f'<p><b>Yếu tố không làm thay đổi điểm dự đoán:</b> {_esc(neutral_names)}.</p>'
+    content = (
+        f'<b>{_esc(title)}</b>'
+        + group_html(positive, "tăng", FRAUD_DEEP, "1. Các yếu tố làm tăng mức độ nghi ngờ")
+        + group_html(negative, "giảm", SAFE_DEEP, "2. Các yếu tố làm giảm mức độ nghi ngờ")
+        + neutral_html
+        + f'<div style="margin-top:18px;border-top:1px solid {LINE};padding-top:14px"><b>3. Kết luận của hệ thống</b><p style="margin:8px 0">{_esc(conclusion)}</p></div>'
+    )
+    st.markdown(f'<div style="font-family:Times New Roman,serif;font-size:20px;line-height:1.6;color:{INK};background:white;border:1px solid {LINE};border-radius:14px;padding:20px">{content}</div>', unsafe_allow_html=True)
+    st.caption("Lưu ý: Nội dung giải thích được xây dựng dựa trên TreeSHAP cho riêng giao dịch này, phản ánh mức độ đóng góp của các đặc trưng vào kết quả dự đoán của mô hình, không khẳng định nguyên nhân thực tế gây ra gian lận.")
+
+
 def predict_page():
 
     # -------------------------------------
@@ -503,6 +596,24 @@ def predict_page():
         st.session_state.prediction_error = None
 
     _inject_css()
+        # Lấy danh sách Merchant hợp lệ từ Backend
+    token = st.session_state.get("access_token")
+
+    if not token:
+        st.error("Vui lòng đăng nhập lại.")
+        return
+
+    merchant_result = get_merchants(token)
+
+    if "error" in merchant_result:
+        st.error(merchant_result["error"])
+        return
+
+    merchant_options = merchant_result.get("merchants", [])
+
+    if not merchant_options:
+        st.error("Không có danh sách Merchant hợp lệ.")
+        return
 
     # Tiêu đề trang đã được app.py hiển thị qua page_header(),
     # nên ở đây không lặp lại st.title nữa.
@@ -558,12 +669,15 @@ def predict_page():
             col1, col2, col3 = st.columns(3, gap="large")
 
             with col1:
-                merchant = st.text_input(
+                merchant = st.selectbox(
                     "Mã Merchant",
-                    value="M123456",
-                    placeholder="Ví dụ: M123456",
-                    help="Mã định danh đơn vị chấp nhận giao dịch.",
-                    key="predict_merchant",
+                    options=merchant_options,
+                    index=0,
+                    help=(
+                        "Chọn mã đơn vị chấp nhận giao dịch "
+                        "trong bộ dữ liệu BankSim."
+                    ),
+                    key="predict_merchant_select",
                 )
 
             with col2:
@@ -682,6 +796,7 @@ def predict_page():
                                     "fraud_probability": fraud_probability,
                                     "predicted_label": predicted_label,
                                     "threshold": threshold,
+                                    "explanation": result.get("explanation"),
                                 }
                                 st.session_state.prediction_transaction = (
                                     transaction_data.copy()
@@ -764,12 +879,12 @@ def predict_page():
             <div class="pd-kpis">
                 <div class="pd-kpi {tone}">
                     <div class="pd-kpi-label">Xác suất gian lận</div>
-                    <div class="pd-kpi-value">{probability_percent:.2f}%</div>
+                    <div class="pd-kpi-value">{_format_probability(probability)}</div>
                     <div class="pd-kpi-sub">{gap_text}</div>
                 </div>
                 <div class="pd-kpi">
                     <div class="pd-kpi-label">Ngưỡng phân loại</div>
-                    <div class="pd-kpi-value">{threshold_percent:.2f}%</div>
+                    <div class="pd-kpi-value">{_format_probability(threshold)}</div>
                     <div class="pd-kpi-sub">Do Backend trả về</div>
                 </div>
                 <div class="pd-kpi {tone}">
@@ -786,14 +901,14 @@ def predict_page():
         # -------- Explanation --------
         if is_fraud:
             st.warning(
-                f"Xác suất gian lận ({probability_percent:.2f}%) lớn hơn hoặc bằng "
-                f"ngưỡng phân loại ({threshold_percent:.2f}%). "
+                f"Xác suất gian lận ({_format_probability(probability)}) lớn hơn hoặc bằng "
+                f"ngưỡng phân loại ({_format_probability(threshold)}). "
                 "Vì vậy, mô hình đưa ra kết luận: GIAN LẬN."
             )
         else:
             st.success(
-                f"Xác suất gian lận ({probability_percent:.2f}%) nhỏ hơn "
-                f"ngưỡng phân loại ({threshold_percent:.2f}%). "
+                f"Xác suất gian lận ({_format_probability(probability)}) nhỏ hơn "
+                f"ngưỡng phân loại ({_format_probability(threshold)}). "
                 "Vì vậy, mô hình đưa ra kết luận: BÌNH THƯỜNG."
             )
 
@@ -803,3 +918,4 @@ def predict_page():
             "các biện pháp kiểm tra khác."
         )
 
+        _render_shap(prediction.get("explanation"), probability, threshold, label)
