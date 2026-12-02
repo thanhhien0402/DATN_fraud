@@ -698,28 +698,12 @@ def predict_page():
             "predict_sample_error": None,
         })
 
-    st.markdown("""<style>
-    .st-key-sample_normal button, .st-key-sample_fraud button {
-        font-family: 'Times New Roman', Times, serif !important;
-        min-height: 52px; border-radius: 8px;
-    }
-    .st-key-sample_normal button {background:#E7FAF3 !important; border:1px solid #168D77 !important; color:#168D77 !important;}
-    .st-key-sample_fraud button {background:#FFF1F3 !important; border:1px solid #BE4356 !important; color:#BE4356 !important;}
-    .st-key-sample_normal button p, .st-key-sample_fraud button p {font-family:'Times New Roman',Times,serif !important; color:inherit !important;}
-    </style>""", unsafe_allow_html=True)
-    _section("Mẫu giao dịch kiểm thử", "Chọn mẫu từ tập Test BankSim để tự động điền thông tin. Nhãn mẫu là nhãn thực tế, không phải kết quả dự đoán.")
-    with st.container(border=True):
-        sample_col1, sample_col2 = st.columns(2)
-        for col, sample, key in zip((sample_col1, sample_col2), samples, ("sample_normal", "sample_fraud")):
-            with col:
-                with st.container(key=key):
-                    st.button(sample[0], key=key + "_button", use_container_width=True,
-                              on_click=load_sample, args=(sample,),
-                              disabled=sample[4] not in merchant_options)
-        if any(sample[4] not in merchant_options for sample in samples):
-            st.warning("Một mẫu không khả dụng vì Merchant không có trong danh sách hợp lệ.")
-        if st.session_state.get("predict_sample_error"):
-            st.warning(st.session_state["predict_sample_error"])
+    # Sidebar gửi yêu cầu chọn mẫu; xử lý trước khi tạo các widget form.
+    pending_sample = st.session_state.pop("pending_test_sample", None)
+    if pending_sample in (0, 1):
+        load_sample(samples[pending_sample])
+    if st.session_state.get("predict_sample_error"):
+        st.warning(st.session_state["predict_sample_error"])
 
     # Tiêu đề trang đã được main.py hiển thị qua page_header(),
     # nên ở đây không lặp lại st.title nữa.

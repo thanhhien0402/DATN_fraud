@@ -256,7 +256,7 @@ html, body, .stApp,
         font-size: .85rem;
     }}
 
-    
+
 /* ===== SIDEBAR USER - TIMES NEW ROMAN ===== */
 
 .sidebar-user-label {{
@@ -334,7 +334,7 @@ html, body, .stApp,
         margin: 0;
     }}
 
-    
+
 .page-subtitle {{
     font-family: "Times New Roman", Times, serif !important;
     color: var(--muted);
@@ -418,7 +418,7 @@ html, body, .stApp,
         color: var(--accent);
     }}
 
-    
+
 .hero-copy {{
     position: relative;
     font-family: "Times New Roman", Times, serif !important;
@@ -754,9 +754,9 @@ html, body, .stApp,
     [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label p::before {{ content:none !important; display:none !important; }}
     [data-testid="stSidebar"] .sidebar-user {{ background:#EAF3FF; border:1px solid #D5E5F5; border-radius:9px; padding:12px; }}
     [data-testid="stSidebar"] .sidebar-avatar {{ background:#D0E3FF; color:#2563B9 !important; }}
-    [data-testid="stSidebar"] .stButton > button {{ background:#FFF1F3; border-color:#F5D5DB; color:#A83248; border-radius:8px; }}
-    [data-testid="stSidebar"] .stButton > button p {{ color:#A83248 !important; }}
-    [data-testid="stSidebar"] .stButton > button:hover {{ background:#FCE1E7; border-color:#D66B73; }}
+    [data-testid="stSidebar"] .st-key-bank_logout .stButton > button {{ background:#FFF1F3; border-color:#F5D5DB; color:#A83248; border-radius:8px; }}
+    [data-testid="stSidebar"] .st-key-bank_logout .stButton > button p {{ color:#A83248 !important; }}
+    [data-testid="stSidebar"] .st-key-bank_logout .stButton > button:hover {{ background:#FCE1E7; border-color:#D66B73; }}
 
 
     </style>
@@ -868,6 +868,7 @@ def safe_number(data, key, default=0):
 
 
 def logout():
+    st.session_state.pop("pending_test_sample", None)
     st.session_state.access_token = None
     st.session_state.current_user = None
     st.session_state.selected_page = "Dashboard"
@@ -1308,7 +1309,7 @@ def history_page():
 
     st.caption(f"Hiển thị {len(filtered_df):,} / {len(history_df):,} giao dịch")
 
-    
+
     st.dataframe(
         filtered_df,
         use_container_width=True,
@@ -1396,13 +1397,50 @@ def render_sidebar():
 
         st.markdown('<div class="sidebar-label">QUẢN LÝ HỆ THỐNG</div>', unsafe_allow_html=True)
 
-        selected_page = st.radio(
-            "Điều hướng",
-            options=list(NAV_LABELS.keys()),
-            format_func=lambda x: NAV_LABELS.get(x, x),
-            key="selected_page",
-            label_visibility="collapsed",
-        )
+        st.markdown("""<style>
+        [data-testid="stSidebar"] .st-key-bank_nav button {width:100%;min-height:52px;height:52px;border-radius:8px;background:#F0F7FF !important;border:1px solid #E3EDF8 !important;justify-content:flex-start !important;text-align:left !important;padding:10px 16px;}
+        [data-testid="stSidebar"] .st-key-bank_nav button [data-testid="stMarkdownContainer"] {width:100%;text-align:left !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button p {text-align:left !important;color:#173B66 !important;font-family:Times New Roman,Times,serif !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button[kind="primary"] {background:#2563B9 !important;border-color:#2563B9 !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button[kind="primary"] p {color:white !important;font-weight:bold;}
+        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button::before {content:"";display:block;flex:0 0 16px;width:16px;height:16px;box-sizing:border-box;border:1px solid #B6C7D8;border-radius:50%;background:#F8FAFC;margin-right:10px;}
+        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button[kind="primary"]::before {background:#2563B9;border:5px solid #FFFFFF;}
+        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button {display:flex !important;align-items:center !important;justify-content:flex-start !important;gap:10px !important;text-align:left !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button::before {margin-right:0 !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button > div {flex:1 1 auto !important;min-width:0;display:flex !important;justify-content:flex-start !important;align-items:center !important;text-align:left !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button [data-testid="stMarkdownContainer"] {flex:1 1 auto !important;width:auto !important;text-align:left !important;justify-content:flex-start !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button p {width:100% !important;margin:0 !important;text-align:left !important;font-size:1.125rem !important;line-height:1.25 !important;}
+        [data-testid="stSidebar"] .st-key-bank_samples {padding-left:14px;border-left:2px solid #DCE5F0;}
+        [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_samples button {min-height:40px !important;height:auto !important;width:100%;justify-content:flex-start !important;font-family:Times New Roman,Times,serif !important;}
+        [data-testid="stSidebar"] .st-key-bank_samples button p {font-size:0.95rem !important;font-family:Times New Roman,Times,serif !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_sample_normal button {background:#E7FAF3 !important;border-color:#B5DED3 !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_sample_normal button p {color:#168D77 !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_sample_fraud button {background:#FFF1F3 !important;border-color:#EBC4CC !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_sample_fraud button p {color:#BE4356 !important;}
+        </style>""", unsafe_allow_html=True)
+
+        def navigate(page):
+            st.session_state.selected_page = page
+            st.session_state.pop("pending_test_sample", None)
+
+        def select_sample(index):
+            st.session_state.pending_test_sample = index
+
+        selected_page = st.session_state.selected_page
+        with st.container(key="bank_nav"):
+            for index, (page, label) in enumerate(NAV_LABELS.items()):
+                st.button(label, key=f"bank_nav_{index}", use_container_width=True,
+                          type="primary" if page == selected_page else "secondary",
+                          on_click=navigate, args=(page,))
+                if page == "Dự đoán giao dịch" and selected_page == page:
+                    with st.container(key="bank_samples"):
+                        st.caption("Mẫu kiểm thử")
+                        with st.container(key="bank_sample_normal"):
+                            st.button("Mẫu 01 – Không gian lận", key="bank_sample_0", use_container_width=True,
+                                      on_click=select_sample, args=(0,), help="Nhãn thực tế trong tập Test BankSim")
+                        with st.container(key="bank_sample_fraud"):
+                            st.button("Mẫu 02 – Gian lận", key="bank_sample_1", use_container_width=True,
+                                      on_click=select_sample, args=(1,), help="Nhãn thực tế trong tập Test BankSim")
 
         st.markdown('<div class="bank-sidebar-spacer"></div>', unsafe_allow_html=True)
         st.markdown(
@@ -1418,8 +1456,9 @@ def render_sidebar():
             unsafe_allow_html=True,
         )
 
-        if st.button("Đăng xuất", use_container_width=True):
-            logout()
+        with st.container(key="bank_logout"):
+            if st.button("Đăng xuất", use_container_width=True):
+                logout()
 
         st.markdown(
             '<div class="sidebar-foot">BankSim © 2026<br>'
