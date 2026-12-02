@@ -12,12 +12,12 @@ from api.transactions import predict_transaction, get_merchants
 INK = "#172B4D"
 MUTED = "#526581"
 LINE = "#E1E8F3"
-ACCENT = "#2563EB"
+ACCENT = "#2563B9"
 ACCENT_SOFT = "#EAF2FF"
-FRAUD = "#F43F5E"
+FRAUD = "#BE4356"
 FRAUD_DEEP = "#BE123C"
 FRAUD_SOFT = "#FFF1F3"
-SAFE = "#10B981"
+SAFE = "#168D77"
 SAFE_DEEP = "#047857"
 SAFE_SOFT = "#E7FAF3"
 
@@ -161,6 +161,10 @@ def _inject_css():
             letter-spacing: 0;
         }}
 
+        .pd-step {{ background: #DCEBFF; padding: 12px 16px; border-radius: 8px; color: #173B66; }}
+        [data-testid="stForm"] [data-testid="stFormSubmitButton"] button {{ background: #2563B9 !important; border-color: #2563B9 !important; color: white !important; }}
+        [data-testid="stForm"] [data-testid="stFormSubmitButton"] button p {{ color: white !important; }}
+        [data-testid="stForm"] [data-testid="stFormSubmitButton"] button:hover {{ background: #1D4F96 !important; }}
         /* ---------- Result banner ---------- */
         .pd-result {{
             display: flex;
@@ -460,6 +464,23 @@ def _inject_css():
 
 
 
+        .pd-shap-details summary {{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            list-style: none;
+            cursor: pointer;
+        }}
+        .pd-shap-details summary::-webkit-details-marker {{ display: none; }}
+        .pd-shap-details summary::marker {{ content: ""; }}
+        .pd-shap-note {{ flex: 1; min-width: 0; font-size: 15px; color: {MUTED}; }}
+        .pd-shap-toggle {{ flex-shrink: 0; margin-left: auto; font-size: 14px; color: #6B7280; font-weight: 400; white-space: nowrap; }}
+        .pd-shap-toggle::after {{ content: " ▾"; }}
+        .pd-shap-details[open] .pd-shap-toggle::after {{ content: " ▴"; }}
+        .pd-shap-toggle:hover {{ text-decoration: underline; }}
+        .pd-shap-details summary:focus-visible {{ outline: 2px solid #94A3B8; outline-offset: 4px; }}
+
         </style>
         """,
         unsafe_allow_html=True,
@@ -495,6 +516,41 @@ def _format_probability(value):
     if 99.99 < percent < 100:
         return "lớn hơn 99,99%"
     return f"{percent:.2f}%".replace(".", ",")
+
+
+def _render_shap_chart(rows, content):
+    """Biểu đồ đóng góp SHAP có trục 0 ở giữa, cùng thang đo cho mọi đặc trưng."""
+    max_abs = max((abs(row[3]) for row in rows), default=0.0) or 1.0
+    bars = []
+    for _, name, value, score in rows:
+        width = 50 * abs(score) / max_abs
+        left = 50 - width if score < 0 else 50
+        color = SAFE if score < 0 else FRAUD if score > 0 else MUTED
+        direction = "Giảm" if score < 0 else "Tăng" if score > 0 else "Không đổi"
+        score_text = f"{score:+.4f}" if score else "0.0000"
+        bars.append(
+            f'<div style="margin:18px 0">'
+            f'<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">'
+            f'<span><b>{_esc(name)}</b> — {_esc(value)}</span>'
+            f'<b style="color:{color}">{score_text} ({direction})</b></div>'
+            f'<div role="img" aria-label="{_esc(name)}: {score_text} ({direction})" '
+            f'style="position:relative;height:16px;background:#E8EFF7;border-radius:5px;overflow:hidden">'
+            f'<div style="position:absolute;left:{left:.8f}%;width:{width:.8f}%;height:100%;background:{color};border-radius:4px"></div>'
+            f'<div style="position:absolute;left:50%;top:0;height:100%;width:1px;background:#94A3B8"></div>'
+            f'</div></div>'
+        )
+    chart = (
+        f'<div style="font-family:Times New Roman,serif;font-size:18px;line-height:1.5;color:{INK};background:white;border:1px solid {LINE};border-radius:8px;padding:20px">'
+        f'<div style="display:flex;flex-wrap:wrap;gap:20px;font-weight:bold">'
+        f'<span style="color:{SAFE_DEEP}">■ Giảm nghi ngờ</span>'
+        f'<span style="color:{FRAUD_DEEP}">■ Tăng nghi ngờ</span></div>'
+        + ''.join(bars)
+        + '<details class="pd-shap-details"><summary>'
+        + '<span class="pd-shap-note">Giá trị SHAP trên thang log-odds, không phải phần trăm xác suất. Độ dài thanh thể hiện độ lớn đóng góp trên cùng thang đo của giao dịch.</span>'
+        + '<span class="pd-shap-toggle">Xem chi tiết</span></summary>'
+        + f'<div style="margin-top:16px;border-top:1px solid {LINE};padding-top:16px;font-family:Times New Roman,serif;font-size:20px;line-height:1.6;color:{INK}">{content}</div></details></div>'
+    )
+    st.markdown(chart, unsafe_allow_html=True)
 
 
 def _render_shap(explanation, probability, threshold, label):
@@ -577,7 +633,7 @@ def _render_shap(explanation, probability, threshold, label):
         + neutral_html
         + f'<div style="margin-top:18px;border-top:1px solid {LINE};padding-top:14px"><b>3. Kết luận của hệ thống</b><p style="margin:8px 0">{_esc(conclusion)}</p></div>'
     )
-    st.markdown(f'<div style="font-family:Times New Roman,serif;font-size:20px;line-height:1.6;color:{INK};background:white;border:1px solid {LINE};border-radius:14px;padding:20px">{content}</div>', unsafe_allow_html=True)
+    _render_shap_chart(rows, content)
     st.caption("Lưu ý: Nội dung giải thích được xây dựng dựa trên TreeSHAP cho riêng giao dịch này, phản ánh mức độ đóng góp của các đặc trưng vào kết quả dự đoán của mô hình, không khẳng định nguyên nhân thực tế gây ra gian lận.")
 
 
@@ -615,7 +671,57 @@ def predict_page():
         st.error("Không có danh sách Merchant hợp lệ.")
         return
 
-    # Tiêu đề trang đã được app.py hiển thị qua page_header(),
+    st.session_state.setdefault("predict_step", 105)
+    st.session_state.setdefault("predict_amount", 200.0)
+
+    # Mẫu cố định từ tập Test; chỉ điền form, không tự gửi dự đoán.
+    samples = (
+        ("Mẫu 01 – Không gian lận", 153, "2", "M", "M1823072687", 11.06, "es_transportation"),
+        ("Mẫu 02 – Gian lận", 153, "4", "F", "M732195782", 4187.09, "es_travel"),
+    )
+
+    def load_sample(sample):
+        _, step, age, gender, merchant, amount, category = sample
+        if merchant not in merchant_options:
+            st.session_state["predict_sample_error"] = "Merchant của mẫu không có trong danh sách hợp lệ."
+            return
+        st.session_state.update({
+            "predict_step": step,
+            "predict_age": age,
+            "predict_gender": gender,
+            "predict_merchant_select": merchant,
+            "predict_amount": amount,
+            "predict_category": category,
+            "prediction_result": None,
+            "prediction_transaction": None,
+            "prediction_error": None,
+            "predict_sample_error": None,
+        })
+
+    st.markdown("""<style>
+    .st-key-sample_normal button, .st-key-sample_fraud button {
+        font-family: 'Times New Roman', Times, serif !important;
+        min-height: 52px; border-radius: 8px;
+    }
+    .st-key-sample_normal button {background:#E7FAF3 !important; border:1px solid #168D77 !important; color:#168D77 !important;}
+    .st-key-sample_fraud button {background:#FFF1F3 !important; border:1px solid #BE4356 !important; color:#BE4356 !important;}
+    .st-key-sample_normal button p, .st-key-sample_fraud button p {font-family:'Times New Roman',Times,serif !important; color:inherit !important;}
+    </style>""", unsafe_allow_html=True)
+    _section("Mẫu giao dịch kiểm thử", "Chọn mẫu từ tập Test BankSim để tự động điền thông tin. Nhãn mẫu là nhãn thực tế, không phải kết quả dự đoán.")
+    with st.container(border=True):
+        sample_col1, sample_col2 = st.columns(2)
+        for col, sample, key in zip((sample_col1, sample_col2), samples, ("sample_normal", "sample_fraud")):
+            with col:
+                with st.container(key=key):
+                    st.button(sample[0], key=key + "_button", use_container_width=True,
+                              on_click=load_sample, args=(sample,),
+                              disabled=sample[4] not in merchant_options)
+        if any(sample[4] not in merchant_options for sample in samples):
+            st.warning("Một mẫu không khả dụng vì Merchant không có trong danh sách hợp lệ.")
+        if st.session_state.get("predict_sample_error"):
+            st.warning(st.session_state["predict_sample_error"])
+
+    # Tiêu đề trang đã được main.py hiển thị qua page_header(),
     # nên ở đây không lặp lại st.title nữa.
 
     # =========================================================
@@ -638,7 +744,7 @@ def predict_page():
                 step = st.number_input(
                     "Step (thời điểm giao dịch)",
                     min_value=0,
-                    value=105,
+                    value=None,
                     step=1,
                     help="Thời điểm giao dịch theo dữ liệu đầu vào của hệ thống.",
                     key="predict_step",
@@ -684,7 +790,7 @@ def predict_page():
                 amount = st.number_input(
                     "Số tiền giao dịch",
                     min_value=0.0,
-                    value=200.0,
+                    value=None,
                     step=10.0,
                     format="%.2f",
                     help="Giá trị giao dịch cần phân tích.",
@@ -838,79 +944,28 @@ def predict_page():
         st.write("")
         _section("Kết quả phân tích", "Kết luận của mô hình XGBoost cho giao dịch vừa nhập.")
 
-        # -------- Result banner --------
-        if is_fraud:
-            icon, tag, verdict, desc = (
-                "!",
-                "Fraud detected",
-                "Gian lận",
-                "Mô hình phân loại giao dịch này có dấu hiệu gian lận. "
-                "Cần kiểm tra thêm trước khi đưa ra quyết định xử lý.",
-            )
-        else:
-            icon, tag, verdict, desc = (
-                "✓",
-                "Transaction normal",
-                "Bình thường",
-                "Mô hình phân loại giao dịch này vào nhóm bình thường "
-                "theo ngưỡng phân loại hiện tại.",
-            )
-
+        # -------- Banking Admin result card --------
+        color = FRAUD if is_fraud else SAFE
+        surface = FRAUD_SOFT if is_fraud else SAFE_SOFT
+        verdict = "Giao dịch có dấu hiệu gian lận" if is_fraud else "Giao dịch bình thường"
+        desc = ("Xác suất dự đoán lớn hơn hoặc bằng ngưỡng phân loại của mô hình."
+                if is_fraud else "Xác suất dự đoán nhỏ hơn ngưỡng phân loại của mô hình.")
         st.markdown(
             f"""
-            <div class="pd-result {tone}">
-                <div class="pd-result-icon">{icon}</div>
-                <div>
-                    <div class="pd-result-label">{tag}</div>
-                    <div class="pd-result-value">{verdict}</div>
-                    <div class="pd-result-desc">{desc}</div>
+            <div style="font-family:'Times New Roman',Times,serif;background:{surface};border:1px solid {color}55;border-radius:8px;padding:24px;color:{INK}">
+                <div style="font-size:28px;font-weight:bold;color:{color};margin-bottom:20px">{'!' if is_fraud else '✓'} &nbsp;{verdict}</div>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+                    <div><div style="font-size:18px;color:{MUTED}">Xác suất dự đoán gian lận</div><div style="font-size:36px;font-weight:bold;color:{color}">{_format_probability(probability)}</div></div>
+                    <div><div style="font-size:18px;color:{MUTED}">Ngưỡng phân loại</div><div style="font-size:36px;font-weight:bold;color:#173B66">{_format_probability(threshold)}</div></div>
                 </div>
+                <div style="height:12px;background:#FFFFFF;border-radius:6px;position:relative;margin:18px 0;overflow:hidden">
+                    <div style="height:100%;width:{probability_percent:.8f}%;background:{color}"></div>
+                    <div style="position:absolute;left:{threshold_percent:.8f}%;top:0;height:100%;width:2px;background:#173B66"></div>
+                </div>
+                <div style="font-size:18px;color:{color}">{desc}</div>
             </div>
-            """,
-            unsafe_allow_html=True,
+            """, unsafe_allow_html=True,
         )
-
-        # -------- KPI cards --------
-        gap = probability_percent - threshold_percent
-        gap_text = f"{'Cao hơn' if gap >= 0 else 'Thấp hơn'} ngưỡng {abs(gap):.2f} điểm %"
-
-        st.markdown(
-            f"""
-            <div class="pd-kpis">
-                <div class="pd-kpi {tone}">
-                    <div class="pd-kpi-label">Xác suất gian lận</div>
-                    <div class="pd-kpi-value">{_format_probability(probability)}</div>
-                    <div class="pd-kpi-sub">{gap_text}</div>
-                </div>
-                <div class="pd-kpi">
-                    <div class="pd-kpi-label">Ngưỡng phân loại</div>
-                    <div class="pd-kpi-value">{_format_probability(threshold)}</div>
-                    <div class="pd-kpi-sub">Do Backend trả về</div>
-                </div>
-                <div class="pd-kpi {tone}">
-                    <div class="pd-kpi-label">Kết quả mô hình</div>
-                    <div class="pd-kpi-value">{verdict}</div>
-                    <div class="pd-kpi-sub">XGBoost classifier</div>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-
-        # -------- Explanation --------
-        if is_fraud:
-            st.warning(
-                f"Xác suất gian lận ({_format_probability(probability)}) lớn hơn hoặc bằng "
-                f"ngưỡng phân loại ({_format_probability(threshold)}). "
-                "Vì vậy, mô hình đưa ra kết luận: GIAN LẬN."
-            )
-        else:
-            st.success(
-                f"Xác suất gian lận ({_format_probability(probability)}) nhỏ hơn "
-                f"ngưỡng phân loại ({_format_probability(threshold)}). "
-                "Vì vậy, mô hình đưa ra kết luận: BÌNH THƯỜNG."
-            )
 
         st.info(
             "Lưu ý: Xác suất là mức độ dự đoán của mô hình, không phải bằng chứng "

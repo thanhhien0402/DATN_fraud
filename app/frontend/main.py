@@ -140,7 +140,7 @@ html, body, .stApp,
 
     [data-testid="stSidebar"] [data-testid="stRadio"] > div {{ gap: 2px; }}
 
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {{
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label {{
         width: 100%;
         padding: 11px 14px;
         margin: 0;
@@ -152,25 +152,25 @@ html, body, .stApp,
     }}
 
     /* Ẩn chấm tròn mặc định của radio */
-    [data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {{
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label > div:first-child {{
         display: none;
     }}
 
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:hover {{
         background: rgba(15,23,42,.035);
     }}
 
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {{
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {{
         background: var(--accent-soft);
         border-left-color: var(--accent);
     }}
 
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {{
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) p {{
         color: var(--accent-deep) !important;
         font-weight: 600;
     }}
 
-    [data-testid="stSidebar"] [data-testid="stRadio"] label p {{
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label p {{
         font-size: .9rem;
         font-weight: 500;
         color: #475569 !important;
@@ -716,6 +716,49 @@ html, body, .stApp,
     font-family: "Times New Roman", Times, serif !important;
 }}
 
+    /* Banking Admin — Sidebar only */
+    [data-testid="stSidebar"] {{ background:#FFFFFF; border-right:1px solid #DCE4ED; }}
+    [data-testid="stSidebar"] [data-testid="stSidebarContent"] {{ min-height:100%; }}
+    [data-testid="stSidebar"] .brand-lockup {{ padding:8px 2px 22px; margin-bottom:12px; }}
+    [data-testid="stSidebar"] .brand-mark {{ background:#245C9E; width:40px; height:40px; border-radius:7px; box-shadow:none; flex-shrink:0; }}
+    [data-testid="stSidebar"] .brand-name {{ font-size:1.45rem; color:#173E6B !important; }}
+    [data-testid="stSidebar"] .brand-caption {{ font-size:.65rem; letter-spacing:.08em; color:#66809D !important; }}
+    [data-testid="stSidebar"] .sidebar-label {{ font-size:.75rem; letter-spacing:.09em; margin:8px 0; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] > div {{ gap:4px; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label {{ padding:12px 10px; border-radius:5px; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label p {{ font-size:1rem; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {{ background:#E7F0FC; border-left-color:#245C9E; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) p {{ color:#215C9E !important; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:focus-within {{ outline:2px solid #245C9E; outline-offset:2px; }}
+    [data-testid="stSidebar"] .sidebar-user {{ background:#FFFFFF; border:0; border-top:1px solid #E2E9F1; border-radius:0; padding:14px 2px 4px; box-shadow:none; margin:0; }}
+    [data-testid="stSidebar"] .sidebar-avatar {{ background:#E6EFFB; color:#245C9E !important; }}
+    [data-testid="stSidebar"] .sidebar-foot {{ font-size:.75rem; letter-spacing:.02em; }}
+    [data-testid="stSidebar"] .stButton > button {{ font-size:1rem; border-radius:5px; border-color:#DCE4ED; }}
+    [data-testid="stSidebar"] [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .bank-sidebar-spacer) {{ min-height:calc(100dvh - 110px); }}
+    [data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.bank-sidebar-spacer) {{ flex:1 0 16px; }}
+
+    /* Modern Banking Admin — color and typography */
+    [data-testid="stSidebar"] :is(p,label,button,input,h1,h2,h3,.brand-name,.brand-caption,.sidebar-label,.sidebar-user-label,.sidebar-user-name,.sidebar-avatar,.sidebar-foot,.sidebar-foot b) {{ font-family:"Times New Roman", Times, serif !important; }}
+    [data-testid="stSidebar"] .brand-lockup {{ background:linear-gradient(120deg,#EAF3FF,#E2F5F4); padding:14px 10px; border:1px solid #D5E5F5; border-radius:10px; }}
+    [data-testid="stSidebar"] .brand-mark {{ background:linear-gradient(135deg,#3987DF,#245C9E); box-shadow:0 4px 10px #245C9E25; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"],
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {{ width:100% !important; align-items:stretch !important; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label {{ background:#F0F7FF; border:1px solid #E3EDF8; border-radius:8px; width:100% !important; max-width:100% !important; align-self:stretch !important; box-sizing:border-box; min-height:52px; height:52px; display:flex !important; align-items:center; margin:0 !important; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label p {{ color:#173B66 !important; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:hover {{ background:#DCEBFC; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {{ background:linear-gradient(110deg,#2563B9,#347FCE); border-color:#2563B9; box-shadow:0 3px 9px #2563B925; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) p {{ color:#FFFFFF !important; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] > [data-testid="stWidgetLabel"] {{ display:none !important; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label > div:first-child {{ position:absolute !important; opacity:0 !important; width:1px !important; height:1px !important; overflow:hidden !important; pointer-events:none; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label {{ position:relative; justify-content:flex-start; padding:12px 16px; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label p::before {{ content:none !important; display:none !important; }}
+    [data-testid="stSidebar"] .sidebar-user {{ background:#EAF3FF; border:1px solid #D5E5F5; border-radius:9px; padding:12px; }}
+    [data-testid="stSidebar"] .sidebar-avatar {{ background:#D0E3FF; color:#2563B9 !important; }}
+    [data-testid="stSidebar"] .stButton > button {{ background:#FFF1F3; border-color:#F5D5DB; color:#A83248; border-radius:8px; }}
+    [data-testid="stSidebar"] .stButton > button p {{ color:#A83248 !important; }}
+    [data-testid="stSidebar"] .stButton > button:hover {{ background:#FCE1E7; border-color:#D66B73; }}
+
+
     </style>
     """,
     unsafe_allow_html=True,
@@ -835,124 +878,158 @@ def logout():
 # 5. AUTHENTICATION
 # =========================================================
 def login_page():
-    left, center, right = st.columns([1, 1.15, 1])
+    if "auth_mode" not in st.session_state:
+        st.session_state.auth_mode = "Đăng nhập"
 
-    with center:
-        st.markdown(
-            """
-            <div class="auth-brand">
-                <div class="auth-logo">B</div>
-                <div class="auth-title">BankSim Intelligence</div>
-                <div class="auth-subtitle">Fraud detection · Machine Learning</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    def switch_auth(mode):
+        st.session_state.auth_mode = mode
 
-        with st.container(border=True):
-            auth_mode = st.radio(
-                "Tài khoản",
-                ["Đăng nhập", "Tạo tài khoản"],
-                horizontal=True,
-                label_visibility="collapsed",
-            )
+    st.markdown("""
+<style>
+.stApp {background:#f5f8fc;}
+.block-container {max-width:1100px; padding-top:clamp(2rem,9vh,7rem); padding-bottom:2rem;}
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {display:none;}
+.st-key-light_login, .st-key-light_login :is(div, p, label, input, button, h1, h2, h3, h4, h5, h6, a, strong, small, span, text):not([class*="material-symbols"]):not([class*="material-icons"]):not([data-testid="stIconMaterial"]):not([data-testid="stIconMaterial"] *) {font-family:"Times New Roman", Times, serif !important;}
+.st-key-light_login svg text {font-family:"Times New Roman", Times, serif !important;}
+.st-key-light_login {background:white; border:1px solid #dce6f1; border-radius:20px; padding:0; overflow:hidden; box-shadow:0 18px 55px #173b6612;}
+.st-key-light_login [data-testid="stHorizontalBlock"] {gap:0; align-items:stretch;}
+.st-key-light_login [data-testid="stColumn"] {min-width:0;}
+.lf-intro {background:linear-gradient(145deg,#eaf3ff,#d9eaff 55%,#ddf5f3); padding:36px; min-height:560px; height:100%; color:#173b66;}
+.lf-brand {display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;}
+.lf-mark {display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#397fdf;color:white;}
+.lf-small {font-size:10px;letter-spacing:1.5px;color:#526f90;font-weight:600;}
+.lf-kicker {display:inline-block;margin-top:36px;color:#216d77;font-size:10px;letter-spacing:1px;background:#ffffffaa;padding:7px 10px;border-radius:20px;}
+.lf-intro h2 {font-size:clamp(24px,3vw,34px);line-height:1.3;color:#173b66;margin:16px 0 10px;}
+.lf-intro p {font-size:14px;line-height:1.7;color:#496681;}
+.lf-tags {display:flex;flex-wrap:wrap;gap:7px;}
+.lf-tags span {background:#ffffffb0;border-radius:6px;padding:8px;font-size:11px;color:#345b82;}
+.lf-foot {margin-top:28px;border-top:1px solid #bfd7e9;padding-top:14px;color:#526f90;font-size:11px;}
+.st-key-light_form {padding:clamp(20px,4vw,42px);}
+.lf-heading {font-size:29px;font-weight:700;color:#173451;line-height:1.3;margin:12px 0 8px;}
+.lf-desc {font-size:14px;color:#526581;line-height:1.6;margin-bottom:20px;}
+.st-key-light_form [data-testid="stTextInput"] input {min-height:44px;background:#f9fbfd;color:#173451;}
+.st-key-light_form [data-testid="stFormSubmitButton"] button {min-height:46px;background:#3477d1;border-color:#3477d1;}
+.st-key-light_form [data-testid="stFormSubmitButton"] button p {color:white;}
+.st-key-light_form [data-testid="stButton"] button {border:0;background:transparent;color:#205fc5;box-shadow:none;}
+.st-key-light_form [data-testid="stButton"] button p {color:#205fc5;font-size:13px;}
+@media(max-width:768px){.lf-intro{min-height:0;padding:24px;}.lf-kicker{margin-top:20px;}.lf-intro svg{max-height:140px;}.st-key-light_form{padding:24px;}}
+</style>
+""", unsafe_allow_html=True)
+    with st.container(key="light_login"):
+        left, right = st.columns([1.05, 1], gap="small")
+        with left:
+            st.markdown("""
+<div class="lf-intro">
+<div class="lf-brand"><div class="lf-mark">B</div><div>BankSim<div class="lf-small">FRAUD INTELLIGENCE</div></div></div>
+<div class="lf-kicker">AI-POWERED FRAUD DETECTION</div>
+<h2>Phân tích thông minh.<br><span style="color:#208c9b">Giao dịch an toàn hơn.</span></h2>
+<p>Hệ thống hỗ trợ phát hiện gian lận tài chính bằng Machine Learning và Deep Learning.</p>
+<svg viewBox="0 0 320 175" width="100%" role="img" aria-label="Minh họa phân tích giao dịch bằng XGBoost và TreeSHAP">
+<path d="M0 140L28 120L52 132L78 92L105 110L130 72L155 85L182 52L208 74L235 39L260 56L290 25L320 12V175H0Z" fill="#62a9ed" opacity=".15"/>
+<path d="M0 140L28 120L52 132L78 92L105 110L130 72L155 85L182 52L208 74L235 39L260 56L290 25L320 12" fill="none" stroke="#5a9ddd" stroke-width="2"/>
+<rect x="52" y="32" width="212" height="113" rx="13" fill="white" stroke="#c5ddef"/>
+<path d="M88 53L109 61V79Q109 96 88 107Q67 96 67 79V61Z" fill="#d9f3ef" stroke="#56b5a6"/>
+<path d="M78 79L85 86L98 71" fill="none" stroke="#269b87" stroke-width="3"/>
+<text x="122" y="65" font-size="9" fill="#526f90">AI TRANSACTION ANALYSIS</text><text x="122" y="86" font-size="18" font-weight="bold" fill="#23466d">XGBoost</text>
+<rect x="122" y="98" width="76" height="23" rx="5" fill="#e4f5f1"/><text x="160" y="113" text-anchor="middle" font-size="10" fill="#216d77">TreeSHAP</text>
+</svg>
+<div class="lf-tags"><span>Phát hiện gian lận</span><span>Giải thích dự đoán</span><span>Phân tích dữ liệu</span></div>
+<div class="lf-foot">BankSim · Đồ án tốt nghiệp 2026</div>
+</div>
+""", unsafe_allow_html=True)
+        with right:
+            with st.container(key="light_form"):
+                if st.session_state.auth_mode == "Tạo tài khoản":
+                    st.markdown('<div class="lf-small">BANKSIM WORKSPACE</div><div class="lf-heading">Tạo tài khoản</div><div class="lf-desc">Tạo tài khoản để lưu và theo dõi lịch sử phân tích của bạn.</div>', unsafe_allow_html=True)
+                    with st.form("register_form", clear_on_submit=False):
+                        new_username = st.text_input(
+                            "Tên đăng nhập",
+                            placeholder="Ví dụ: nguyenvana",
+                        )
+                        new_email = st.text_input(
+                            "Email",
+                            placeholder="name@example.com",
+                        )
+                        new_password = st.text_input(
+                            "Mật khẩu",
+                            type="password",
+                            placeholder="Tạo mật khẩu",
+                        )
+                        confirm_password = st.text_input(
+                            "Xác nhận mật khẩu",
+                            type="password",
+                            placeholder="Nhập lại mật khẩu",
+                        )
+                        submitted = st.form_submit_button(
+                            "Tạo tài khoản",
+                            type="primary",
+                            use_container_width=True,
+                        )
 
-            if auth_mode == "Đăng nhập":
-                st.markdown("### Chào mừng trở lại")
-                st.caption("Đăng nhập để tiếp tục giám sát và phân tích giao dịch.")
+                    if submitted:
+                        if not all([new_username.strip(), new_email.strip(), new_password, confirm_password]):
+                            st.warning("Vui lòng điền đầy đủ thông tin.")
+                        elif new_password != confirm_password:
+                            st.error("Mật khẩu xác nhận không khớp.")
+                        else:
+                            with st.spinner("Đang tạo tài khoản..."):
+                                result = register_user(
+                                    username=new_username.strip(),
+                                    email=new_email.strip(),
+                                    password=new_password,
+                                )
 
-                with st.form("login_form", clear_on_submit=False):
-                    username = st.text_input(
-                        "Tên đăng nhập",
-                        placeholder="Nhập tên đăng nhập",
-                    )
-                    password = st.text_input(
-                        "Mật khẩu",
-                        type="password",
-                        placeholder="Nhập mật khẩu",
-                    )
-                    submitted = st.form_submit_button(
-                        "Đăng nhập",
-                        type="primary",
-                        use_container_width=True,
-                    )
-
-                if submitted:
-                    if not username.strip() or not password:
-                        st.warning("Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.")
-                    else:
-                        with st.spinner("Đang xác thực tài khoản..."):
-                            result = login_user(username.strip(), password)
-
-                        if result and "access_token" in result:
-                            token = result["access_token"]
-                            user = get_current_user(token)
-
-                            if user:
-                                st.session_state.access_token = token
-                                st.session_state.current_user = user
-                                st.session_state.selected_page = "Dashboard"
-                                st.rerun()
+                            if result and "error" in result:
+                                st.error(result["error"])
+                            elif result:
+                                st.success("Tạo tài khoản thành công. Hãy chuyển sang Đăng nhập.")
                             else:
-                                st.error("Đăng nhập thành công nhưng không thể tải thông tin người dùng.")
-                        elif result and "error" in result:
-                            st.error(result["error"])
+                                st.error("Không nhận được phản hồi từ Backend.")
+
+                    st.button("Đã có tài khoản? Đăng nhập", on_click=switch_auth, args=("Đăng nhập",), use_container_width=True)
+                else:
+                    st.markdown('<div class="lf-small">BANKSIM WORKSPACE</div><div class="lf-heading">Chào mừng trở lại!</div><div class="lf-desc">Đăng nhập để truy cập hệ thống phân tích giao dịch tài chính.</div>', unsafe_allow_html=True)
+                    with st.form("login_form", clear_on_submit=False):
+                        username = st.text_input(
+                            "Tên đăng nhập",
+                            placeholder="Nhập tên đăng nhập",
+                        )
+                        password = st.text_input(
+                            "Mật khẩu",
+                            type="password",
+                            placeholder="Nhập mật khẩu",
+                        )
+                        submitted = st.form_submit_button(
+                            "Đăng nhập",
+                            type="primary",
+                            use_container_width=True,
+                        )
+
+                    if submitted:
+                        if not username.strip() or not password:
+                            st.warning("Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.")
                         else:
-                            st.error("Đăng nhập thất bại. Vui lòng thử lại.")
+                            with st.spinner("Đang xác thực tài khoản..."):
+                                result = login_user(username.strip(), password)
 
-            else:
-                st.markdown("### Tạo tài khoản")
-                st.caption("Tạo tài khoản để lưu và theo dõi lịch sử phân tích của bạn.")
+                            if result and "access_token" in result:
+                                token = result["access_token"]
+                                user = get_current_user(token)
 
-                with st.form("register_form", clear_on_submit=False):
-                    new_username = st.text_input(
-                        "Tên đăng nhập",
-                        placeholder="Ví dụ: nguyenvana",
-                    )
-                    new_email = st.text_input(
-                        "Email",
-                        placeholder="name@example.com",
-                    )
-                    new_password = st.text_input(
-                        "Mật khẩu",
-                        type="password",
-                        placeholder="Tạo mật khẩu",
-                    )
-                    confirm_password = st.text_input(
-                        "Xác nhận mật khẩu",
-                        type="password",
-                        placeholder="Nhập lại mật khẩu",
-                    )
-                    submitted = st.form_submit_button(
-                        "Tạo tài khoản",
-                        type="primary",
-                        use_container_width=True,
-                    )
+                                if user:
+                                    st.session_state.access_token = token
+                                    st.session_state.current_user = user
+                                    st.session_state.selected_page = "Dashboard"
+                                    st.rerun()
+                                else:
+                                    st.error("Đăng nhập thành công nhưng không thể tải thông tin người dùng.")
+                            elif result and "error" in result:
+                                st.error(result["error"])
+                            else:
+                                st.error("Đăng nhập thất bại. Vui lòng thử lại.")
 
-                if submitted:
-                    if not all([new_username.strip(), new_email.strip(), new_password, confirm_password]):
-                        st.warning("Vui lòng điền đầy đủ thông tin.")
-                    elif new_password != confirm_password:
-                        st.error("Mật khẩu xác nhận không khớp.")
-                    else:
-                        with st.spinner("Đang tạo tài khoản..."):
-                            result = register_user(
-                                username=new_username.strip(),
-                                email=new_email.strip(),
-                                password=new_password,
-                            )
-
-                        if result and "error" in result:
-                            st.error(result["error"])
-                        elif result:
-                            st.success("Tạo tài khoản thành công. Hãy chuyển sang Đăng nhập.")
-                        else:
-                            st.error("Không nhận được phản hồi từ Backend.")
-
-        st.markdown(
-            '<div class="auth-foot">BankSim · XGBoost · Bảo mật phiên làm việc</div>',
-            unsafe_allow_html=True,
-        )
+                    st.button("Chưa có tài khoản? Đăng ký ngay", on_click=switch_auth, args=("Tạo tài khoản",), use_container_width=True)
+                st.markdown('<div style="text-align:center;border-top:1px solid #e7edf4;padding-top:16px;font-size:12px;color:#526581">Hệ thống hỗ trợ phân tích giao dịch tài chính</div>', unsafe_allow_html=True)
 
 
 # =========================================================
@@ -978,6 +1055,7 @@ def build_history_dataframe(history):
         rows.append(
             {
                 "ID": transaction.get("id"),
+                "Step": transaction.get("step"),
                 "Thời gian": transaction.get("created_at"),
                 "Nhóm tuổi": transaction.get("age"),
                 "Giới tính": transaction.get("gender"),
@@ -1001,35 +1079,20 @@ def dashboard_page():
     token = st.session_state.access_token
     username = esc(user.get("username", "User"))
 
-    page_header(
-        "",
-        "Tổng quan hệ thống",
-        "Theo dõi hoạt động giao dịch và kết quả phát hiện gian lận của tài khoản.",
-    )
-
-    st.markdown(
-        f"""
-        <div class="hero-panel">
-            <div class="hero-title">Xin chào, <em>{username}</em></div>
-            <div class="hero-copy">
-                Theo dõi giao dịch, nhận diện dấu hiệu bất thường và quản lý
-                kết quả phân tích trên một giao diện tập trung.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown(f"""
+    <div style="font-family:Times New Roman,serif;background:#DCEBFF;border-radius:10px;padding:24px;color:#173B66;margin-bottom:18px">
+        <div style="font-size:14px;color:#35658D;letter-spacing:1px">BANKSIM · FRAUD INTELLIGENCE</div>
+        <div style="font-size:30px;font-weight:bold;margin:8px 0">Tổng quan hệ thống</div>
+        <div style="font-size:19px">Xin chào, {username}!</div>
+        <div style="font-size:16px;color:#456581;margin-top:6px">Theo dõi giao dịch và kết quả phân tích rủi ro của tài khoản.</div>
+    </div>
+    """, unsafe_allow_html=True)
 
     with st.spinner("Đang đồng bộ dữ liệu giao dịch..."):
         statistics = get_statistics(token)
-        history = get_transaction_history(token)
 
     if isinstance(statistics, dict) and "error" in statistics:
         st.error(statistics["error"])
-        return
-
-    if isinstance(history, dict) and "error" in history:
-        st.error(history["error"])
         return
 
     if not isinstance(statistics, dict):
@@ -1044,13 +1107,23 @@ def dashboard_page():
     section_title("Chỉ số giao dịch", "Các chỉ số được tổng hợp từ dữ liệu giao dịch của tài khoản.")
 
     c1, c2, c3, c4 = st.columns(4, gap="medium")
-    c1.metric("Tổng giao dịch", f"{total:,}", help="Tổng số giao dịch đã được ghi nhận.")
-    c2.metric("Giao dịch gian lận", f"{fraud:,}", help="Số giao dịch được mô hình phân loại là gian lận.")
-    c3.metric("Giao dịch bình thường", f"{normal:,}", help="Số giao dịch được mô hình phân loại là bình thường.")
-    c4.metric("Tỷ lệ gian lận", f"{fraud_rate:.2f}%", help="Tỷ lệ giao dịch được phân loại là gian lận.")
+    cards = [
+        (c1, "Tổng giao dịch", f"{total:,}", "Đã ghi nhận", "#2563B9", "#EAF3FF"),
+        (c2, "Nghi ngờ gian lận", f"{fraud:,}", "Theo dự đoán", "#BE4356", "#FFF1F3"),
+        (c3, "Giao dịch bình thường", f"{normal:,}", "Theo dự đoán", "#168D77", "#E7FAF3"),
+        (c4, "Tỷ lệ nghi ngờ", f"{fraud_rate:.2f}%", "Trên tổng giao dịch", "#A16207", "#FFF7E6"),
+    ]
+    for col, label, value, note, color, bg in cards:
+        col.markdown(f"""
+        <div style="font-family:Times New Roman,serif;background:{bg};border:1px solid #DFE7F1;border-top:4px solid {color};border-radius:9px;padding:16px;min-height:142px">
+            <div style="font-size:17px;color:#173B66">{label}</div>
+            <div style="font-size:34px;font-weight:bold;color:{color};margin:8px 0">{value}</div>
+            <div style="font-size:14px;color:#526581">{note}</div>
+        </div>
+        """, unsafe_allow_html=True)
 
     st.write("")
-    section_title("Phân tích giao dịch", "Tương quan giữa giao dịch gian lận và giao dịch bình thường.")
+    section_title("Phân tích giao dịch", "So sánh số lượng giao dịch theo kết quả dự đoán.")
 
     chart_data = pd.DataFrame(
         {
@@ -1069,8 +1142,8 @@ def dashboard_page():
             hole=0.78,
             color="Loại giao dịch",
             color_discrete_map={
-                "Gian lận": FRAUD,
-                "Bình thường": SAFE,
+                "Gian lận": "#BE4356",
+                "Bình thường": "#168D77",
             },
         )
         fig_donut.update_traces(
@@ -1115,7 +1188,7 @@ def dashboard_page():
 
     with chart_right:
         fig_bar = go.Figure()
-        bar_colors = [FRAUD, SAFE]
+        bar_colors = ["#BE4356", "#168D77"]
         for label, value, color in zip(
             chart_data["Loại giao dịch"],
             chart_data["Số lượng"],
@@ -1161,9 +1234,41 @@ def dashboard_page():
             config={"displayModeBar": False, "responsive": True},
         )
 
+def history_page():
+    token = st.session_state.access_token
+    st.markdown("""
+    <div style="font-family:Times New Roman,serif;background:#DCEBFF;border-radius:10px;padding:24px;color:#173B66;margin-bottom:18px">
+        <div style="font-size:30px;font-weight:bold;margin-bottom:8px">Lịch sử giao dịch</div>
+        <div style="font-size:16px;color:#456581">Tra cứu thông tin và kết quả phân tích các giao dịch đã thực hiện.</div>
+    </div>
+    """, unsafe_allow_html=True)
+    with st.spinner("Đang tải lịch sử giao dịch..."):
+        history = get_transaction_history(token)
+        statistics = get_statistics(token)
+    if isinstance(history, dict) and "error" in history:
+        st.error(history["error"])
+        return
+    if not isinstance(history, list):
+        st.error("Dữ liệu lịch sử từ Backend không hợp lệ.")
+        return
+    if isinstance(statistics, dict) and "error" not in statistics:
+        cards = [
+            ("Tổng giao dịch", "total_transactions", "#2563B9", "#EAF3FF"),
+            ("Bình thường", "normal_transactions", "#168D77", "#E7FAF3"),
+            ("Nghi ngờ gian lận", "fraud_transactions", "#BE4356", "#FFF1F3"),
+        ]
+        for col, (label, field, color, bg) in zip(st.columns(3), cards):
+            value = int(safe_number(statistics, field))
+            col.markdown(f"""
+            <div style="font-family:Times New Roman,serif;background:{bg};border:1px solid #DFE7F1;border-top:4px solid {color};border-radius:9px;padding:16px">
+                <div style="font-size:17px;color:#173B66">{label}</div>
+                <div style="font-size:30px;font-weight:bold;color:{color};margin-top:8px">{value:,}</div>
+            </div>
+            """, unsafe_allow_html=True)
+    else:
+        st.warning("Không thể tải chỉ số thống kê. Bạn vẫn có thể tra cứu lịch sử.")
     st.write("")
-    section_title("Giao dịch gần đây", "Các giao dịch mới nhất được lưu trong hệ thống.")
-
+    section_title("Danh sách giao dịch", "Tìm kiếm và lọc các giao dịch đã được lưu trong hệ thống.")
     history_df = build_history_dataframe(history)
 
     if history_df.empty:
@@ -1211,6 +1316,7 @@ def dashboard_page():
         height=520,
         column_order=[
             "Thời gian",
+            "Step",
             "Nhóm tuổi",
             "Giới tính",
             "Số tiền",
@@ -1239,6 +1345,7 @@ def dashboard_page():
             "Danh mục": st.column_config.TextColumn(
                 "Danh mục", width=180
             ),
+            "Step": st.column_config.NumberColumn("Step", width=80, format="%d"),
             "Nguồn": st.column_config.TextColumn(
                 "Nguồn", width=100
             ),
@@ -1263,6 +1370,7 @@ def dashboard_page():
 NAV_LABELS = {
     "Dashboard": "Tổng quan",
     "Dự đoán giao dịch": "Dự đoán giao dịch",
+    "Lịch sử giao dịch": "Lịch sử giao dịch",
 }
 
 
@@ -1276,7 +1384,7 @@ def render_sidebar():
         st.markdown(
             """
             <div class="brand-lockup">
-                <div class="brand-mark">B</div>
+                <div class="brand-mark"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5L35 14H5Z M9 17H14V30H9Z M18 17H22V30H18Z M26 17H31V30H26Z M5 33H35V36H5Z" fill="white"/></svg></div>
                 <div>
                     <div class="brand-name">BankSim</div>
                     <div class="brand-caption">FRAUD INTELLIGENCE</div>
@@ -1286,6 +1394,17 @@ def render_sidebar():
             unsafe_allow_html=True,
         )
 
+        st.markdown('<div class="sidebar-label">QUẢN LÝ HỆ THỐNG</div>', unsafe_allow_html=True)
+
+        selected_page = st.radio(
+            "Điều hướng",
+            options=list(NAV_LABELS.keys()),
+            format_func=lambda x: NAV_LABELS.get(x, x),
+            key="selected_page",
+            label_visibility="collapsed",
+        )
+
+        st.markdown('<div class="bank-sidebar-spacer"></div>', unsafe_allow_html=True)
         st.markdown(
             f"""
             <div class="sidebar-user">
@@ -1299,22 +1418,11 @@ def render_sidebar():
             unsafe_allow_html=True,
         )
 
-        st.markdown('<div class="sidebar-label">WORKSPACE</div>', unsafe_allow_html=True)
-
-        selected_page = st.radio(
-            "Điều hướng",
-            options=list(NAV_LABELS.keys()),
-            format_func=lambda x: NAV_LABELS.get(x, x),
-            key="selected_page",
-            label_visibility="collapsed",
-        )
-
-        st.markdown("<br>", unsafe_allow_html=True)
         if st.button("Đăng xuất", use_container_width=True):
             logout()
 
         st.markdown(
-            '<div class="sidebar-foot">AI-POWERED FRAUD DETECTION<br>'
+            '<div class="sidebar-foot">BankSim © 2026<br>'
             '<b>BankSim</b> · XGBoost</div>',
             unsafe_allow_html=True,
         )
@@ -1338,6 +1446,8 @@ def main():
             "Nhập thông tin giao dịch để hệ thống đánh giá nguy cơ gian lận.",
         )
         predict_page()
+    elif selected_page == "Lịch sử giao dịch":
+        history_page()
 
 
 if __name__ == "__main__":
