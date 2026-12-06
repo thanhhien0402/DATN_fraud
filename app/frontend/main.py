@@ -28,13 +28,13 @@ st.set_page_config(
 # Hồng đỏ (rose) cho gian lận, xanh ngọc (emerald) cho bình thường.
 INK = "#172B4D"          # chữ chính (navy)
 TEXT_SOFT = "#526581"    # chữ phụ trên biểu đồ
-CANVAS = "#F5F8FE"       # nền ứng dụng
+CANVAS = "#F0F4FC"       # nền ứng dụng
 PAPER = "#FFFFFF"        # bề mặt card
 SIDEBAR = "#FFFFFF"      # nền sidebar
 LINE = "#E1E8F3"         # viền
 LINE_SOFT = "#EDF2FA"
 MUTED = "#526581"
-ACCENT = "#2563EB"       # blue
+ACCENT = "#1967D2"       # blue
 ACCENT_DEEP = "#1D4ED8"
 ACCENT_SOFT = "#EAF2FF"
 SAND = "#D6E4FF"         # điểm nhấn phụ (sky)
@@ -44,13 +44,14 @@ FRAUD_SOFT = "#FFF1F3"
 SAFE = "#10B981"         # emerald
 SAFE_SOFT = "#E7FAF3"
 
-FONT_SANS = "'Times New Roman', Times, serif"
-FONT_DISPLAY = "'Times New Roman', Times, serif"
+FONT_SANS = "Be Vietnam Pro, sans-serif"
+FONT_DISPLAY = "Be Vietnam Pro, sans-serif"
 
 
 st.markdown(
     f"""
     <style>
+    @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap");
     :root {{
         --ink: {INK};
         --canvas: {CANVAS};
@@ -72,7 +73,7 @@ st.markdown(
         --radius: 14px;
         --shadow: 0 1px 2px rgba(15,23,42,.03), 0 6px 20px rgba(15,23,42,.045);
     }}
-    /* ===== GLOBAL FONT: TIMES NEW ROMAN ===== */
+    /* ===== GLOBAL FONT: BE VIETNAM PRO ===== */
 
 html, body, .stApp,
 .stApp p,
@@ -89,8 +90,11 @@ html, body, .stApp,
 .stApp h6,
 [data-testid="stSidebar"],
 [data-testid="stDataFrame"] {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
 }}
+    .stApp :is(span, div, a, strong, small, li, td, th):not([class*="material-symbols"]):not([class*="material-icons"]):not([data-testid="stIconMaterial"]):not([data-testid="stIconMaterial"] *):not([class*="material-symbols"] *):not([class*="material-icons"] *) {{
+        font-family: var(--sans);
+    }}
     /* ---------- Base ---------- */
     html, body, [class*="css"], .stApp {{
         font-family: var(--sans);
@@ -257,10 +261,10 @@ html, body, .stApp,
     }}
 
 
-/* ===== SIDEBAR USER - TIMES NEW ROMAN ===== */
+/* ===== SIDEBAR USER - BE VIETNAM PRO ===== */
 
 .sidebar-user-label {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     color: var(--muted) !important;
     font-size: 0.85rem;
     text-transform: uppercase;
@@ -269,7 +273,7 @@ html, body, .stApp,
 }}
 
 .sidebar-user-name {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     color: var(--ink) !important;
     font-size: 1.1rem;
     font-weight: 600;
@@ -278,7 +282,7 @@ html, body, .stApp,
 }}
 
 .sidebar-avatar {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     font-weight: 700;
 }}
 
@@ -336,7 +340,7 @@ html, body, .stApp,
 
 
 .page-subtitle {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     color: var(--muted);
     font-size: 1.05rem;
     font-weight: 400;
@@ -421,7 +425,7 @@ html, body, .stApp,
 
 .hero-copy {{
     position: relative;
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     color: #475569;
     font-size: 1.05rem;
     font-weight: 400;
@@ -713,7 +717,7 @@ html, body, .stApp,
 .pd-detail-label,
 .pd-detail-value,
 .pd-footer {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
 }}
 
     /* Banking Admin — Sidebar only */
@@ -738,7 +742,7 @@ html, body, .stApp,
     [data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.bank-sidebar-spacer) {{ flex:1 0 16px; }}
 
     /* Modern Banking Admin — color and typography */
-    [data-testid="stSidebar"] :is(p,label,button,input,h1,h2,h3,.brand-name,.brand-caption,.sidebar-label,.sidebar-user-label,.sidebar-user-name,.sidebar-avatar,.sidebar-foot,.sidebar-foot b) {{ font-family:"Times New Roman", Times, serif !important; }}
+    [data-testid="stSidebar"] :is(p,label,button,input,h1,h2,h3,.brand-name,.brand-caption,.sidebar-label,.sidebar-user-label,.sidebar-user-name,.sidebar-avatar,.sidebar-foot,.sidebar-foot b) {{ font-family:Be Vietnam Pro, sans-serif !important; }}
     [data-testid="stSidebar"] .brand-lockup {{ background:linear-gradient(120deg,#EAF3FF,#E2F5F4); padding:14px 10px; border:1px solid #D5E5F5; border-radius:10px; }}
     [data-testid="stSidebar"] .brand-mark {{ background:linear-gradient(135deg,#3987DF,#245C9E); box-shadow:0 4px 10px #245C9E25; }}
     [data-testid="stSidebar"] [data-testid="stRadio"],
@@ -890,8 +894,8 @@ def login_page():
 .stApp {background:#f5f8fc;}
 .block-container {max-width:1100px; padding-top:clamp(2rem,9vh,7rem); padding-bottom:2rem;}
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {display:none;}
-.st-key-light_login, .st-key-light_login :is(div, p, label, input, button, h1, h2, h3, h4, h5, h6, a, strong, small, span, text):not([class*="material-symbols"]):not([class*="material-icons"]):not([data-testid="stIconMaterial"]):not([data-testid="stIconMaterial"] *) {font-family:"Times New Roman", Times, serif !important;}
-.st-key-light_login svg text {font-family:"Times New Roman", Times, serif !important;}
+.st-key-light_login, .st-key-light_login :is(div, p, label, input, button, h1, h2, h3, h4, h5, h6, a, strong, small, span, text):not([class*="material-symbols"]):not([class*="material-icons"]):not([data-testid="stIconMaterial"]):not([data-testid="stIconMaterial"] *) {font-family:Be Vietnam Pro, sans-serif !important;}
+.st-key-light_login svg text {font-family:Be Vietnam Pro, sans-serif !important;}
 .st-key-light_login {background:white; border:1px solid #dce6f1; border-radius:20px; padding:0; overflow:hidden; box-shadow:0 18px 55px #173b6612;}
 .st-key-light_login [data-testid="stHorizontalBlock"] {gap:0; align-items:stretch;}
 .st-key-light_login [data-testid="stColumn"] {min-width:0;}
@@ -1076,173 +1080,134 @@ def build_history_dataframe(history):
 
 
 def dashboard_page():
-    user = st.session_state.current_user or {}
     token = st.session_state.access_token
-    username = esc(user.get("username", "User"))
-
-    st.markdown(f"""
-    <div style="font-family:Times New Roman,serif;background:#DCEBFF;border-radius:10px;padding:24px;color:#173B66;margin-bottom:18px">
-        <div style="font-size:14px;color:#35658D;letter-spacing:1px">BANKSIM · FRAUD INTELLIGENCE</div>
-        <div style="font-size:30px;font-weight:bold;margin:8px 0">Tổng quan hệ thống</div>
-        <div style="font-size:19px">Xin chào, {username}!</div>
-        <div style="font-size:16px;color:#456581;margin-top:6px">Theo dõi giao dịch và kết quả phân tích rủi ro của tài khoản.</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    with st.spinner("Đang đồng bộ dữ liệu giao dịch..."):
+    st.markdown("""<style>
+    .stApp:has(.blue-dashboard) {background:#F0F4FC !important;}
+    .blue-dashboard {position:relative;isolation:isolate;background:#E2EBFC;border-radius:16px;padding:22px 26px;min-height:165px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:12px;overflow:hidden;}
+    .stApp:has(.blue-dashboard) .block-container {max-width:none !important;width:100% !important;padding:2rem 2rem 2rem !important;}
+    .stApp:has(.blue-dashboard) [data-testid="stAppDeployButton"] {display:none !important;}
+    .st-key-blue_charts [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .blue-chart-title) {background:white !important;border-radius:14px;padding:16px;}
+    .st-key-blue_charts [data-testid="stPlotlyChart"] {border:0 !important;box-shadow:none !important;padding:0 !important;background:white !important;}
+    .blue-dashboard h1 {font-size:32px;color:#10295A;margin:8px 0;font-weight:700;}
+    .blue-dashboard p {color:#405C82;font-size:14px;margin:0;}
+    .blue-dashboard .eyebrow {color:#315C96;font-size:12px;font-weight:600;letter-spacing:1px;}
+    .blue-dashboard > div {position:relative;z-index:2;}
+    .blue-dashboard > svg {width:46%;max-width:460px;height:100%;position:absolute;right:0;bottom:0;z-index:-1;}
+    .blue-dashboard h1 {font-size:clamp(24px,2.5vw,38px);}
+    .blue-dashboard p {font-size:16px;}
+    .blue-dashboard .eyebrow {letter-spacing:.4px;}
+    @media(max-width:850px) {.blue-dashboard > svg {opacity:.3;}}
+    .blue-metric {background:white;border:1px solid #E5EDF8;border-radius:14px;padding:18px;min-height:146px;display:flex;gap:12px;align-items:flex-start;}
+    .blue-metric .metric-icon {width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;}
+    .blue-metric .metric-label {color:#14284D;font-size:16px;font-weight:600;min-height:34px;}
+    .blue-metric .metric-value {font-size:36px;font-weight:700;line-height:1.3;}
+    .blue-metric .metric-note {color:#64748B;font-size:11px;margin-top:7px;}
+    .st-key-blue_charts [data-testid="stVerticalBlockBorderWrapper"], .st-key-blue_charts [data-testid="stVerticalBlockBorderWrapper"] > div {background:white;border-color:#E5EDF8;border-radius:14px;}
+    .blue-chart-title {color:#14284D;font-size:16px;font-weight:600;display:flex;gap:10px;align-items:center;}
+    @media(max-width:700px) {.blue-dashboard {padding:18px;} .blue-dashboard h1 {font-size:24px;} .blue-metric {padding:12px;gap:8px;}}
+    </style><div class="blue-dashboard"><div><div class="eyebrow">BANKSIM · FRAUD INTELLIGENCE</div><h1>Tổng quan hệ thống</h1><p>Giám sát giao dịch và phát hiện gian lận kịp thời.</p><div style="width:54px;height:4px;background:#1967D2;border-radius:4px;margin-top:16px"></div></div><svg viewBox="0 0 460 185" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="shieldBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55B4FF"/><stop offset="1" stop-color="#0753B9"/></linearGradient><linearGradient id="waveBlue"><stop stop-color="#DCE8FC" stop-opacity="0"/><stop offset="1" stop-color="#B6D2FA"/></linearGradient></defs><path d="M0 185Q95 165 155 100T290 80Q360 100 460 10V185Z" fill="url(#waveBlue)"/><path d="M0 185Q120 190 205 110T345 28Q400 5 460 20V185Z" fill="#C8DBF8" opacity=".55"/></svg></div>""", unsafe_allow_html=True)
+    with st.spinner("Đang tải dữ liệu giao dịch..."):
         statistics = get_statistics(token)
-
-    if isinstance(statistics, dict) and "error" in statistics:
-        st.error(statistics["error"])
+    if not isinstance(statistics, dict) or "error" in statistics:
+        st.error(statistics.get("error", "Dữ liệu thống kê không hợp lệ.") if isinstance(statistics, dict) else "Dữ liệu thống kê không hợp lệ.")
         return
-
-    if not isinstance(statistics, dict):
-        st.error("Dữ liệu thống kê từ Backend không hợp lệ.")
-        return
-
     total = int(safe_number(statistics, "total_transactions"))
     fraud = int(safe_number(statistics, "fraud_transactions"))
     normal = int(safe_number(statistics, "normal_transactions"))
     fraud_rate = safe_number(statistics, "fraud_rate")
-
-    section_title("Chỉ số giao dịch", "Các chỉ số được tổng hợp từ dữ liệu giao dịch của tài khoản.")
-
-    c1, c2, c3, c4 = st.columns(4, gap="medium")
     cards = [
-        (c1, "Tổng giao dịch", f"{total:,}", "Đã ghi nhận", "#2563B9", "#EAF3FF"),
-        (c2, "Nghi ngờ gian lận", f"{fraud:,}", "Theo dự đoán", "#BE4356", "#FFF1F3"),
-        (c3, "Giao dịch bình thường", f"{normal:,}", "Theo dự đoán", "#168D77", "#E7FAF3"),
-        (c4, "Tỷ lệ nghi ngờ", f"{fraud_rate:.2f}%", "Trên tổng giao dịch", "#A16207", "#FFF7E6"),
+        ("Tổng giao dịch", f"{total:,}", "Đã ghi nhận", '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10H21M7 15H11"/>', "#1967D2", "#E0EDFF"),
+        ("Giao dịch nghi ngờ", f"{fraud:,}", "Theo dự đoán", '<path d="M12 3L22 20H2Z"/><path d="M12 9V13M12 16V17"/>', "#E34D65", "#FCE5EB"),
+        ("Giao dịch bình thường", f"{normal:,}", "Theo dự đoán", '<path d="M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6Z"/><path d="M8 12L11 15L16 9"/>', "#0DAD91", "#DDF5ED"),
+        ("Tỷ lệ nghi ngờ", f"{fraud_rate:.2f}%", "Trên tổng giao dịch", '<path d="M5 19L19 5"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/>', "#D97706", "#FFF1D4"),
     ]
-    for col, label, value, note, color, bg in cards:
-        col.markdown(f"""
-        <div style="font-family:Times New Roman,serif;background:{bg};border:1px solid #DFE7F1;border-top:4px solid {color};border-radius:9px;padding:16px;min-height:142px">
-            <div style="font-size:17px;color:#173B66">{label}</div>
-            <div style="font-size:34px;font-weight:bold;color:{color};margin:8px 0">{value}</div>
-            <div style="font-size:14px;color:#526581">{note}</div>
-        </div>
-        """, unsafe_allow_html=True)
-
+    for col, (label, value, note, icon, color, bg) in zip(st.columns(4), cards):
+        col.markdown(f'''<div class="blue-metric"><div class="metric-icon" style="background:{bg};color:{color}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{icon}</svg></div><div><div class="metric-label">{label}</div><div class="metric-value" style="color:{color}">{value}</div><div class="metric-note">{note}</div></div></div>''', unsafe_allow_html=True)
     st.write("")
-    section_title("Phân tích giao dịch", "So sánh số lượng giao dịch theo kết quả dự đoán.")
+    with st.spinner("Đang tải danh mục giao dịch..."):
+        history = get_transaction_history(token)
+    category_names = {
+        "es_barsandrestaurants": "Quán bar và nhà hàng", "es_contents": "Sản phẩm số",
+        "es_fashion": "Thời trang", "es_food": "Thực phẩm", "es_health": "Sức khỏe",
+        "es_home": "Đồ dùng gia đình", "es_hotelservices": "Khách sạn",
+        "es_hyper": "Siêu thị", "es_leisure": "Giải trí", "es_otherservices": "Dịch vụ khác",
+        "es_sportsandtoys": "Thể thao và đồ chơi", "es_tech": "Công nghệ",
+        "es_transportation": "Vận chuyển", "es_travel": "Du lịch",
+        "es_wellnessandbeauty": "Chăm sóc sức khỏe và sắc đẹp",
+    }
+    df = build_history_dataframe(history)
+    rows = []
+    if isinstance(history, dict) and "error" in history:
+        message = "Không thể tải lịch sử giao dịch: " + str(history["error"])
+    elif not isinstance(history, list):
+        message = "Dữ liệu lịch sử không hợp lệ."
+    elif df.empty:
+        message = "Chưa có giao dịch để thống kê."
+    else:
+        message = ""
+        categories = df["Danh mục"].fillna("Không xác định").astype(str).str.strip().str.strip("'\"")
+        counts = categories.map(lambda c: category_names.get(c, c or "Không xác định")).value_counts()
+        maximum = int(counts.max())
+        for name, count in counts.items():
+            width = 100 * int(count) / maximum
+            rows.append(f'<div class="bd-category"><div class="bd-category-label"><span>{esc(name)}</span><b>{int(count):,}</b></div><div class="bd-track"><div style="width:{width:.4f}%"></div></div></div>')
+    if message:
+        rows.append(f'<div class="bd-empty">{esc(message)}</div>')
+    ratio = normal / (normal + fraud) * 100 if normal + fraud else 0
+    ring = f"conic-gradient(#10B981 0% {ratio:.8f}%, #EF4444 {ratio:.8f}% 100%)" if normal + fraud else "#E2E8F0"
+    st.markdown("""<style>
+    .bd-charts {display:grid;grid-template-columns:2fr 3fr;gap:20px;align-items:stretch;}
+    .bd-panel {background:#fff;border:1px solid #E1E8F3;border-radius:16px;padding:24px;min-width:0;min-height:460px;box-sizing:border-box;}
+    .bd-title {font-size:20px;font-weight:600;color:#14284D;line-height:1.4;}
+    .bd-caption {font-size:13px;color:#64748B;margin-top:10px;}
+    .bd-ring {width:min(100%,265px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:30px auto 24px;}
+    .bd-hole {width:77%;aspect-ratio:1;border-radius:50%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .bd-total {font-size:46px;font-weight:700;color:#14284D;line-height:1.3;}
+    .bd-legend {display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:#64748B;font-size:13px;}
+    .bd-legend span {display:flex;align-items:center;gap:7px;}
+    .bd-legend i {width:13px;height:13px;border-radius:4px;display:inline-block;}
+    .bd-categories {margin-top:26px;max-height:350px;overflow-y:auto;padding-right:10px;scrollbar-width:thin;scrollbar-color:#A9BED7 #F0F4F8;scrollbar-gutter:stable;}
+    .bd-categories::-webkit-scrollbar {width:8px;}
+    .bd-categories::-webkit-scrollbar-track {background:#F0F4F8;border-radius:8px;}
+    .bd-categories::-webkit-scrollbar-thumb {background:#A9BED7;border-radius:8px;}
+    .bd-category {margin-bottom:22px;}
+    .bd-category:last-child {margin-bottom:0;}
+    .bd-category-label {display:flex;justify-content:space-between;gap:12px;color:#475569;font-size:15px;margin-bottom:9px;}
+    .bd-track {height:18px;background:#F0F4F8;border-radius:5px;overflow:hidden;}
+    .bd-track > div {height:100%;background:#10B981;border-radius:5px 0 0 5px;}
+    .bd-empty {color:#64748B;padding:20px 0;}
+    @media(max-width:800px) {.bd-charts {grid-template-columns:1fr;}}
+    </style>""", unsafe_allow_html=True)
+    st.markdown(f'''<div class="bd-charts"><div class="bd-panel"><div class="bd-title">Phân bố giao dịch</div><div class="bd-caption">Theo kết quả dự đoán</div><div class="bd-ring" style="background:{ring}" role="img" aria-label="Bình thường: {normal}; Nghi ngờ: {fraud}"><div class="bd-hole"><div class="bd-total">{total:,}</div><div class="bd-caption">Giao dịch</div></div></div><div class="bd-legend"><span title="{normal:,} giao dịch"><i style="background:#10B981"></i>Bình thường</span><span title="{fraud:,} giao dịch"><i style="background:#EF4444"></i>Nghi ngờ</span></div></div><div class="bd-panel"><div class="bd-title">Giao dịch theo danh mục</div><div class="bd-caption">Phân bố số lượng giao dịch đã phân tích</div><div class="bd-categories">{''.join(rows)}</div></div></div>''', unsafe_allow_html=True)
 
-    chart_data = pd.DataFrame(
-        {
-            "Loại giao dịch": ["Gian lận", "Bình thường"],
-            "Số lượng": [fraud, normal],
-        }
-    )
-
-    chart_left, chart_right = st.columns([1, 1.35], gap="medium")
-
-    with chart_left:
-        fig_donut = px.pie(
-            chart_data,
-            names="Loại giao dịch",
-            values="Số lượng",
-            hole=0.78,
-            color="Loại giao dịch",
-            color_discrete_map={
-                "Gian lận": "#BE4356",
-                "Bình thường": "#168D77",
-            },
-        )
-        fig_donut.update_traces(
-            textposition="outside",
-            texttemplate="%{percent:.1%}",
-            textfont=dict(size=12, color=TEXT_SOFT, family=FONT_SANS),
-            marker=dict(line=dict(color=PAPER, width=4)),
-            sort=False,
-            hovertemplate="<b>%{label}</b><br>Số lượng: %{value:,}<br>Tỷ lệ: %{percent}<extra></extra>",
-        )
-        fig_donut = configure_plotly(fig_donut, height=370)
-        fig_donut.update_layout(
-            title="Cơ cấu phân loại",
-            showlegend=True,
-            legend=dict(
-                orientation="h",
-                yanchor="top",
-                y=-0.04,
-                xanchor="center",
-                x=0.5,
-                title_text="",
-                font=dict(size=11, color=TEXT_SOFT),
-            ),
-            margin=dict(l=24, r=24, t=58, b=48),
-            annotations=[
-                dict(
-                    text=(
-                        f"<b>{total:,}</b><br>"
-                        f"<span style='font-size:10px;color:{MUTED};"
-                        f"font-family:Times New Roman;letter-spacing:2px'>GIAO DỊCH</span>"
-                    ),
-                    x=0.5, y=0.5, showarrow=False,
-                    font=dict(size=28, color=INK, family=FONT_DISPLAY),
-                )
-            ],
-        )
-        st.plotly_chart(
-            fig_donut,
-            use_container_width=True,
-            config={"displayModeBar": False, "responsive": True},
-        )
-
-    with chart_right:
-        fig_bar = go.Figure()
-        bar_colors = ["#BE4356", "#168D77"]
-        for label, value, color in zip(
-            chart_data["Loại giao dịch"],
-            chart_data["Số lượng"],
-            bar_colors,
-        ):
-            fig_bar.add_trace(
-                go.Bar(
-                    x=[label],
-                    y=[value],
-                    name=label,
-                    width=0.42,
-                    marker=dict(
-                        color=color,
-                        line=dict(width=0),
-                        cornerradius=6,
-                    ),
-                    text=[f"{value:,}"],
-                    textposition="outside",
-                    textfont=dict(size=14, color=INK, family=FONT_DISPLAY),
-                    hovertemplate="<b>%{x}</b><br>Số lượng: %{y:,}<extra></extra>",
-                    cliponaxis=False,
-                )
-            )
-        fig_bar.update_layout(
-            title="Số lượng theo phân loại",
-            showlegend=False,
-            barmode="group",
-            yaxis=dict(
-                rangemode="tozero",
-                range=[0, max(max(fraud, normal) * 1.2, 1)],
-                title="Số giao dịch",
-            ),
-            xaxis=dict(title=None),
-        )
-        fig_bar = configure_plotly(fig_bar, height=370)
-        fig_bar.update_layout(
-            margin=dict(l=20, r=24, t=58, b=38),
-            showlegend=False,
-        )
-        st.plotly_chart(
-            fig_bar,
-            use_container_width=True,
-            config={"displayModeBar": False, "responsive": True},
-        )
 
 def history_page():
     token = st.session_state.access_token
-    st.markdown("""
-    <div style="font-family:Times New Roman,serif;background:#DCEBFF;border-radius:10px;padding:24px;color:#173B66;margin-bottom:18px">
-        <div style="font-size:30px;font-weight:bold;margin-bottom:8px">Lịch sử giao dịch</div>
-        <div style="font-size:16px;color:#456581">Tra cứu thông tin và kết quả phân tích các giao dịch đã thực hiện.</div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown("""<style>
+    .stApp:has(.blue-history) {background:#F0F4FC !important;}
+    .blue-history {position:relative;isolation:isolate;background:#E2EBFC;border-radius:16px;padding:22px 26px;min-height:165px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:12px;overflow:hidden;}
+    .stApp:has(.blue-history) .block-container {max-width:none !important;width:100% !important;padding:2rem 2rem 2rem !important;}
+    .stApp:has(.blue-history) [data-testid="stAppDeployButton"] {display:none !important;}
+    .st-key-blue_charts [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .blue-chart-title) {background:white !important;border-radius:14px;padding:16px;}
+    .st-key-blue_charts [data-testid="stPlotlyChart"] {border:0 !important;box-shadow:none !important;padding:0 !important;background:white !important;}
+    .blue-history h1 {font-size:32px;color:#10295A;margin:8px 0;font-weight:700;}
+    .blue-history p {color:#405C82;font-size:14px;margin:0;}
+    .blue-history .eyebrow {color:#315C96;font-size:12px;font-weight:600;letter-spacing:1px;}
+    .blue-history > div {position:relative;z-index:2;}
+    .blue-history > svg {width:46%;max-width:460px;height:100%;position:absolute;right:0;bottom:0;z-index:-1;}
+    .blue-history h1 {font-size:clamp(24px,2.5vw,38px);}
+    .blue-history p {font-size:16px;}
+    .blue-history .eyebrow {letter-spacing:.4px;}
+    @media(max-width:850px) {.blue-history > svg {opacity:.3;}}
+    .blue-metric {background:white;border:1px solid #E5EDF8;border-radius:14px;padding:18px;min-height:146px;display:flex;gap:12px;align-items:flex-start;}
+    .blue-metric .metric-icon {width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;}
+    .blue-metric .metric-label {color:#14284D;font-size:16px;font-weight:600;min-height:34px;}
+    .blue-metric .metric-value {font-size:36px;font-weight:700;line-height:1.3;}
+    .blue-metric .metric-note {color:#64748B;font-size:11px;margin-top:7px;}
+    .st-key-blue_charts [data-testid="stVerticalBlockBorderWrapper"], .st-key-blue_charts [data-testid="stVerticalBlockBorderWrapper"] > div {background:white;border-color:#E5EDF8;border-radius:14px;}
+    .blue-chart-title {color:#14284D;font-size:16px;font-weight:600;display:flex;gap:10px;align-items:center;}
+    @media(max-width:700px) {.blue-history {padding:18px;} .blue-history h1 {font-size:24px;} .blue-metric {padding:12px;gap:8px;}}
+    </style><div class="blue-history"><div><div class="eyebrow">BANKSIM · FRAUD INTELLIGENCE</div><h1>Lịch sử giao dịch</h1><p>Tra cứu và theo dõi các giao dịch đã được phân tích.</p><div style="width:54px;height:4px;background:#1967D2;border-radius:4px;margin-top:16px"></div></div><svg viewBox="0 0 460 185" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 185Q95 165 155 100T290 80Q360 100 460 10V185Z" fill="#B6D2FA" opacity=".55"/><path d="M0 185Q120 190 205 110T345 28Q400 5 460 20V185Z" fill="#C8DBF8" opacity=".55"/></svg></div>""", unsafe_allow_html=True)
     with st.spinner("Đang tải lịch sử giao dịch..."):
         history = get_transaction_history(token)
         statistics = get_statistics(token)
@@ -1253,19 +1218,16 @@ def history_page():
         st.error("Dữ liệu lịch sử từ Backend không hợp lệ.")
         return
     if isinstance(statistics, dict) and "error" not in statistics:
+        total = int(safe_number(statistics, "total_transactions"))
+        fraud = int(safe_number(statistics, "fraud_transactions"))
+        normal = int(safe_number(statistics, "normal_transactions"))
         cards = [
-            ("Tổng giao dịch", "total_transactions", "#2563B9", "#EAF3FF"),
-            ("Bình thường", "normal_transactions", "#168D77", "#E7FAF3"),
-            ("Nghi ngờ gian lận", "fraud_transactions", "#BE4356", "#FFF1F3"),
+            ("Tổng giao dịch", f"{total:,}", "Đã ghi nhận", '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10H21M7 15H11"/>', "#1967D2", "#E0EDFF"),
+            ("Giao dịch nghi ngờ", f"{fraud:,}", "Theo dự đoán", '<path d="M12 3L22 20H2Z"/><path d="M12 9V13M12 16V17"/>', "#E34D65", "#FCE5EB"),
+            ("Giao dịch bình thường", f"{normal:,}", "Theo dự đoán", '<path d="M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6Z"/><path d="M8 12L11 15L16 9"/>', "#0DAD91", "#DDF5ED"),
         ]
-        for col, (label, field, color, bg) in zip(st.columns(3), cards):
-            value = int(safe_number(statistics, field))
-            col.markdown(f"""
-            <div style="font-family:Times New Roman,serif;background:{bg};border:1px solid #DFE7F1;border-top:4px solid {color};border-radius:9px;padding:16px">
-                <div style="font-size:17px;color:#173B66">{label}</div>
-                <div style="font-size:30px;font-weight:bold;color:{color};margin-top:8px">{value:,}</div>
-            </div>
-            """, unsafe_allow_html=True)
+        for col, (label, value, note, icon, color, bg) in zip(st.columns(3), cards):
+            col.markdown(f'''<div class="blue-metric"><div class="metric-icon" style="background:{bg};color:{color}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{icon}</svg></div><div><div class="metric-label">{label}</div><div class="metric-value" style="color:{color}">{value}</div><div class="metric-note">{note}</div></div></div>''', unsafe_allow_html=True)
     else:
         st.warning("Không thể tải chỉ số thống kê. Bạn vẫn có thể tra cứu lịch sử.")
     st.write("")
@@ -1276,93 +1238,109 @@ def history_page():
         st.info("Chưa có giao dịch nào được ghi nhận. Hãy tạo giao dịch tại mục Dự đoán giao dịch.")
         return
 
-    filter_col, search_col = st.columns([1, 2], gap="medium")
-    with filter_col:
-        selected_result = st.selectbox(
-            "Trạng thái",
-            ["Tất cả", "Gian lận", "Bình thường"],
+    st.markdown("""<style>
+    .st-key-history_panel {background:white;border:1px solid #E1E8F3;border-radius:16px;padding:24px;}
+    .st-key-history_panel [data-baseweb="input"], .st-key-history_panel [data-baseweb="select"] > div {background:#F8FAFD;border-radius:8px;}
+    .st-key-history_panel [data-testid="stDataFrame"] {border-radius:10px;overflow:hidden;}
+    </style>""", unsafe_allow_html=True)
+    with st.container(key="history_panel"):
+        st.markdown("<div class='blue-chart-title'>Tìm kiếm và bộ lọc</div>", unsafe_allow_html=True)
+        filter_col, search_col = st.columns([1, 2], gap="medium")
+        with filter_col:
+            selected_result = st.selectbox(
+                "Kết quả dự đoán",
+                ["Tất cả", "Nghi ngờ gian lận", "Bình thường"],
+                key="history_result",
+            )
+        with search_col:
+            search_text = st.text_input(
+                "Tìm kiếm",
+                placeholder="Mã giao dịch, Merchant hoặc danh mục...",
+                key="history_search",
+            )
+
+        st.divider()
+        filtered_df = history_df.copy()
+        filtered_df["Kết quả"] = filtered_df["Kết quả"].replace({"Gian lận": "Nghi ngờ gian lận"})
+
+        if selected_result != "Tất cả":
+            filtered_df = filtered_df[
+                filtered_df["Kết quả"].eq(selected_result)
+            ]
+
+        if search_text.strip():
+            search_mask = (
+                filtered_df["ID"].astype(str).str.contains(search_text, case=False, na=False, regex=False)
+                | filtered_df["Merchant"].astype(str).str.contains(search_text, case=False, na=False, regex=False)
+                | filtered_df["Danh mục"].astype(str).str.contains(search_text, case=False, na=False, regex=False)
+            )
+            filtered_df = filtered_df[search_mask]
+
+        if "Thời gian" in filtered_df.columns:
+            filtered_df["Thời gian"] = pd.to_datetime(
+                filtered_df["Thời gian"], errors="coerce"
+            ).dt.strftime("%d/%m/%Y %H:%M")
+
+        st.caption(f"Hiển thị {len(filtered_df):,} / {len(history_df):,} giao dịch")
+
+
+        def result_style(value):
+            return "color:#C93450;background-color:#FCE5EB;font-weight:600" if value == "Nghi ngờ gian lận" else "color:#078C76;background-color:#DDF5ED;font-weight:600"
+
+        st.dataframe(
+            filtered_df.style.map(result_style, subset=["Kết quả"]),
+            use_container_width=True,
+            hide_index=True,
+            height=520,
+            column_order=[
+                "Thời gian",
+                "Step",
+                "Nhóm tuổi",
+                "Giới tính",
+                "Số tiền",
+                "Merchant",
+                "Danh mục",
+                "Xác suất gian lận (%)",
+                "Kết quả",
+                "ID",
+            ],
+            column_config={
+                "Thời gian": st.column_config.TextColumn(
+                    "Thời gian", width=170
+                ),
+                "Nhóm tuổi": st.column_config.TextColumn(
+                    "Nhóm tuổi", width=100
+                ),
+                "Giới tính": st.column_config.TextColumn(
+                    "Giới tính", width=90
+                ),
+                "Số tiền": st.column_config.NumberColumn(
+                    "Số tiền", width=110, format="%.2f"
+                ),
+                "Merchant": st.column_config.TextColumn(
+                    "Merchant", width=120
+                ),
+                "Danh mục": st.column_config.TextColumn(
+                    "Danh mục", width=180
+                ),
+                "Step": st.column_config.NumberColumn("Step", width=80, format="%d"),
+                "Nguồn": st.column_config.TextColumn(
+                    "Nguồn", width=100
+                ),
+                "Xác suất gian lận (%)": st.column_config.NumberColumn(
+                    "Mức độ rủi ro",
+                    format="%.2f%%",
+                    width=100,
+                ),
+                "Kết quả": st.column_config.TextColumn(
+                    "Kết quả", width=170
+                ),
+                "ID": st.column_config.NumberColumn(
+                    "Mã GD", width=80, format="%d"
+                ),
+            },
         )
-    with search_col:
-        search_text = st.text_input(
-            "Tìm kiếm",
-            placeholder="Tìm theo Merchant hoặc danh mục giao dịch...",
-        )
 
-    filtered_df = history_df.copy()
-
-    if selected_result != "Tất cả":
-        filtered_df = filtered_df[
-            filtered_df["Kết quả"].str.endswith(selected_result, na=False)
-        ]
-
-    if search_text.strip():
-        search_mask = (
-            filtered_df["Merchant"].astype(str).str.contains(search_text, case=False, na=False, regex=False)
-            | filtered_df["Danh mục"].astype(str).str.contains(search_text, case=False, na=False, regex=False)
-        )
-        filtered_df = filtered_df[search_mask]
-
-    if "Thời gian" in filtered_df.columns:
-        filtered_df["Thời gian"] = pd.to_datetime(
-            filtered_df["Thời gian"], errors="coerce"
-        ).dt.strftime("%d/%m/%Y %H:%M")
-
-    st.caption(f"Hiển thị {len(filtered_df):,} / {len(history_df):,} giao dịch")
-
-
-    st.dataframe(
-        filtered_df,
-        use_container_width=True,
-        hide_index=True,
-        height=520,
-        column_order=[
-            "Thời gian",
-            "Step",
-            "Nhóm tuổi",
-            "Giới tính",
-            "Số tiền",
-            "Merchant",
-            "Danh mục",
-            "Xác suất gian lận (%)",
-            "Kết quả",
-            "ID",
-        ],
-        column_config={
-            "Thời gian": st.column_config.TextColumn(
-                "Thời gian", width=170
-            ),
-            "Nhóm tuổi": st.column_config.TextColumn(
-                "Nhóm tuổi", width=100
-            ),
-            "Giới tính": st.column_config.TextColumn(
-                "Giới tính", width=90
-            ),
-            "Số tiền": st.column_config.NumberColumn(
-                "Số tiền", width=110, format="%.2f"
-            ),
-            "Merchant": st.column_config.TextColumn(
-                "Merchant", width=120
-            ),
-            "Danh mục": st.column_config.TextColumn(
-                "Danh mục", width=180
-            ),
-            "Step": st.column_config.NumberColumn("Step", width=80, format="%d"),
-            "Nguồn": st.column_config.TextColumn(
-                "Nguồn", width=100
-            ),
-            "Xác suất gian lận (%)": st.column_config.NumberColumn(
-                "Mức độ rủi ro",
-                format="%.2f%%",
-                width=100,
-            ),
-            "Kết quả": st.column_config.TextColumn(
-                "Kết quả", width=130
-            ),
-            "ID": st.column_config.NumberColumn(
-                "Mã GD", width=80, format="%d"
-            ),
-        },
-    )
 
 
 # =========================================================
@@ -1385,7 +1363,7 @@ def render_sidebar():
         st.markdown(
             """
             <div class="brand-lockup">
-                <div class="brand-mark"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5L35 14H5Z M9 17H14V30H9Z M18 17H22V30H18Z M26 17H31V30H26Z M5 33H35V36H5Z" fill="white"/></svg></div>
+                <div class="brand-mark"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L43 10V25Q43 37 24 45Q5 37 5 25V10Z" fill="none" stroke="white" stroke-width="2.5"/><path d="M24 10L37 18H11Z M14 21H18V31H14Z M22 21H26V31H22Z M30 21H34V31H30Z M11 34H37V37H11Z" fill="white"/></svg></div>
                 <div>
                     <div class="brand-name">BankSim</div>
                     <div class="brand-caption">FRAUD INTELLIGENCE</div>
@@ -1395,28 +1373,41 @@ def render_sidebar():
             unsafe_allow_html=True,
         )
 
-        st.markdown('<div class="sidebar-label">QUẢN LÝ HỆ THỐNG</div>', unsafe_allow_html=True)
 
         st.markdown("""<style>
-        [data-testid="stSidebar"] .st-key-bank_nav button {width:100%;min-height:52px;height:52px;border-radius:8px;background:#F0F7FF !important;border:1px solid #E3EDF8 !important;justify-content:flex-start !important;text-align:left !important;padding:10px 16px;}
-        [data-testid="stSidebar"] .st-key-bank_nav button [data-testid="stMarkdownContainer"] {width:100%;text-align:left !important;}
-        [data-testid="stSidebar"] .st-key-bank_nav button p {text-align:left !important;color:#173B66 !important;font-family:Times New Roman,Times,serif !important;}
-        [data-testid="stSidebar"] .st-key-bank_nav button[kind="primary"] {background:#2563B9 !important;border-color:#2563B9 !important;}
-        [data-testid="stSidebar"] .st-key-bank_nav button[kind="primary"] p {color:white !important;font-weight:bold;}
-        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button::before {content:"";display:block;flex:0 0 16px;width:16px;height:16px;box-sizing:border-box;border:1px solid #B6C7D8;border-radius:50%;background:#F8FAFC;margin-right:10px;}
-        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button[kind="primary"]::before {background:#2563B9;border:5px solid #FFFFFF;}
-        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button {display:flex !important;align-items:center !important;justify-content:flex-start !important;gap:10px !important;text-align:left !important;}
-        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button::before {margin-right:0 !important;}
-        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button > div {flex:1 1 auto !important;min-width:0;display:flex !important;justify-content:flex-start !important;align-items:center !important;text-align:left !important;}
-        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button [data-testid="stMarkdownContainer"] {flex:1 1 auto !important;width:auto !important;text-align:left !important;justify-content:flex-start !important;}
-        [data-testid="stSidebar"] .st-key-bank_nav :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2) button p {width:100% !important;margin:0 !important;text-align:left !important;font-size:1.125rem !important;line-height:1.25 !important;}
+        [data-testid="stSidebar"] .brand-lockup {background:linear-gradient(145deg,#286DC1,#164B9F) !important;border:0 !important;padding:30px 12px 48px !important;flex-direction:column;align-items:center;text-align:center;border-radius:0 0 65% 18% / 0 0 22% 10% !important;box-shadow:0 10px 0 #70AEF5 !important;margin-bottom:26px !important;}
+        [data-testid="stSidebar"] .brand-name {color:white !important;}
+        [data-testid="stSidebar"] .brand-caption {color:#DCE8FC !important;}
+        [data-testid="stSidebar"] .brand-mark {background:transparent !important;box-shadow:none !important;width:54px !important;height:54px !important;}
+        [data-testid="stSidebar"] .sidebar-user {background:white !important;border:0 !important;border-top:1px solid #E2E8F0 !important;border-radius:0 !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button {width:100%;min-height:48px;border-radius:8px;background:white !important;border:1px solid transparent !important;justify-content:flex-start !important;text-align:left !important;padding:10px 12px;color:#64748B !important;box-shadow:none !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button p {text-align:left !important;color:inherit !important;font-size:14px !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button[kind="primary"] {background:#1967D2 !important;color:white !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button[kind="primary"] p {color:white !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button[kind="primary"]:hover {background:#123D85 !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button:hover {background:#F1F5F9 !important;}
         [data-testid="stSidebar"] .st-key-bank_samples {padding-left:14px;border-left:2px solid #DCE5F0;}
-        [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_samples button {min-height:40px !important;height:auto !important;width:100%;justify-content:flex-start !important;font-family:Times New Roman,Times,serif !important;}
-        [data-testid="stSidebar"] .st-key-bank_samples button p {font-size:0.95rem !important;font-family:Times New Roman,Times,serif !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_samples button {min-height:40px !important;height:auto !important;width:100%;justify-content:flex-start !important;font-family:Be Vietnam Pro, sans-serif !important;}
+        [data-testid="stSidebar"] .st-key-bank_samples button p {font-size:0.95rem !important;font-family:Be Vietnam Pro, sans-serif !important;}
         [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_sample_normal button {background:#E7FAF3 !important;border-color:#B5DED3 !important;}
         [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_sample_normal button p {color:#168D77 !important;}
         [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_sample_fraud button {background:#FFF1F3 !important;border-color:#EBC4CC !important;}
         [data-testid="stSidebar"] .st-key-bank_nav .st-key-bank_sample_fraud button p {color:#BE4356 !important;}
+        [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding-top:0 !important;}
+        [data-testid="stSidebar"] [data-testid="stSidebarHeader"] {min-height:0 !important;padding:0 !important;height:32px !important;}
+        [data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-top:0 !important;}
+        [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] > div {padding-top:0 !important;}
+        [data-testid="stSidebar"] .brand-lockup {margin-left:-1rem !important;margin-right:-1rem !important;margin-top:0 !important;}
+        [data-testid="stSidebar"] .brand-lockup .brand-name {color:#FFFFFF !important;font-size:1.65rem !important;}
+        [data-testid="stSidebar"] .brand-lockup .brand-caption {color:#DCE8FC !important;}
+        [data-testid="stSidebar"] :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2,.st-key-bank_logout) button {display:flex !important;justify-content:flex-start !important;align-items:center !important;gap:12px !important;text-align:left !important;padding-left:16px !important;}
+        [data-testid="stSidebar"] :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2,.st-key-bank_logout) button > div {flex:1 1 auto !important;justify-content:flex-start !important;text-align:left !important;}
+        [data-testid="stSidebar"] :is(.st-key-bank_nav_0,.st-key-bank_nav_1,.st-key-bank_nav_2,.st-key-bank_logout) button p {text-align:left !important;font-size:15px !important;width:100% !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button[kind="primary"] * {color:white !important;}
+        [data-testid="stSidebar"] .st-key-bank_nav button[kind="primary"]:hover {background:#175BB9 !important;}
+        [data-testid="stSidebar"] .st-key-bank_logout .stButton > button {background:transparent !important;border-color:transparent !important;box-shadow:none !important;color:#475569 !important;}
+        [data-testid="stSidebar"] .st-key-bank_logout .stButton > button p {color:#475569 !important;}
+        [data-testid="stSidebar"] .st-key-bank_logout .stButton > button:hover {background:#EAF1FC !important;}
         </style>""", unsafe_allow_html=True)
 
         def navigate(page):
@@ -1429,7 +1420,8 @@ def render_sidebar():
         selected_page = st.session_state.selected_page
         with st.container(key="bank_nav"):
             for index, (page, label) in enumerate(NAV_LABELS.items()):
-                st.button(label, key=f"bank_nav_{index}", use_container_width=True,
+                st.button("Tổng quan" if page == "Dashboard" else label, key=f"bank_nav_{index}", use_container_width=True,
+                          icon=[":material/dashboard:", ":material/monitoring:", ":material/history:"][index],
                           type="primary" if page == selected_page else "secondary",
                           on_click=navigate, args=(page,))
                 if page == "Dự đoán giao dịch" and selected_page == page:
@@ -1457,7 +1449,7 @@ def render_sidebar():
         )
 
         with st.container(key="bank_logout"):
-            if st.button("Đăng xuất", use_container_width=True):
+            if st.button("Đăng xuất", use_container_width=True, icon=":material/logout:"):
                 logout()
 
         st.markdown(
@@ -1479,11 +1471,24 @@ def main():
     if selected_page == "Dashboard":
         dashboard_page()
     elif selected_page == "Dự đoán giao dịch":
-        page_header(
-            "",
-            "Phân tích giao dịch",
-            "Nhập thông tin giao dịch để hệ thống đánh giá nguy cơ gian lận.",
-        )
+        st.markdown("""<style>
+    .stApp:has(.blue-predict) {background:#F0F4FC !important;}
+    .blue-predict {position:relative;isolation:isolate;background:#E2EBFC;border-radius:16px;padding:22px 26px;min-height:165px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:12px;overflow:hidden;}
+    .stApp:has(.blue-predict) .block-container {max-width:none !important;width:100% !important;padding:2rem 2rem 2rem !important;}
+    .stApp:has(.blue-predict) [data-testid="stAppDeployButton"] {display:none !important;}
+    .st-key-blue_charts [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .blue-chart-title) {background:white !important;border-radius:14px;padding:16px;}
+    .st-key-blue_charts [data-testid="stPlotlyChart"] {border:0 !important;box-shadow:none !important;padding:0 !important;background:white !important;}
+    .blue-predict h1 {font-size:32px;color:#10295A;margin:8px 0;font-weight:700;}
+    .blue-predict p {color:#405C82;font-size:14px;margin:0;}
+    .blue-predict .eyebrow {color:#315C96;font-size:12px;font-weight:600;letter-spacing:1px;}
+    .blue-predict > div {position:relative;z-index:2;}
+    .blue-predict > svg {width:46%;max-width:460px;height:100%;position:absolute;right:0;bottom:0;z-index:-1;}
+    .blue-predict h1 {font-size:clamp(24px,2.5vw,38px);}
+    .blue-predict p {font-size:16px;}
+    .blue-predict .eyebrow {letter-spacing:.4px;}
+    @media(max-width:850px) {.blue-predict > svg {opacity:.3;}}
+    @media(max-width:700px) {.blue-predict {padding:18px;}}
+    </style><div class="blue-predict"><div><div class="eyebrow">BANKSIM · FRAUD INTELLIGENCE</div><h1>Phân tích giao dịch</h1><p>Đánh giá nguy cơ gian lận trong giao dịch tài chính.</p><div style="width:54px;height:4px;background:#1967D2;border-radius:4px;margin-top:16px"></div></div><svg viewBox="0 0 460 185" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 185Q95 165 155 100T290 80Q360 100 460 10V185Z" fill="#B6D2FA" opacity=".55"/><path d="M0 185Q120 190 205 110T345 28Q400 5 460 20V185Z" fill="#C8DBF8" opacity=".55"/></svg></div>""", unsafe_allow_html=True)
         predict_page()
     elif selected_page == "Lịch sử giao dịch":
         history_page()

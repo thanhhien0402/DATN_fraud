@@ -12,13 +12,13 @@ from api.transactions import predict_transaction, get_merchants
 INK = "#172B4D"
 MUTED = "#526581"
 LINE = "#E1E8F3"
-ACCENT = "#2563B9"
+ACCENT = "#1967D2"
 ACCENT_SOFT = "#EAF2FF"
-FRAUD = "#BE4356"
-FRAUD_DEEP = "#BE123C"
+FRAUD = "#E34D65"
+FRAUD_DEEP = "#C93450"
 FRAUD_SOFT = "#FFF1F3"
-SAFE = "#168D77"
-SAFE_DEEP = "#047857"
+SAFE = "#0DAD91"
+SAFE_DEEP = "#078C76"
 SAFE_SOFT = "#E7FAF3"
 
 AGE_LABELS = {
@@ -85,7 +85,7 @@ def _inject_css():
     st.markdown(
         f"""
         <style>
-        /* ---------- Times New Roman: Predict page ---------- */
+        /* ---------- Be Vietnam Pro: Predict page ---------- */
         .pd-section, .pd-caption, .pd-step, .pd-step-num,
         .pd-result, .pd-result-label, .pd-result-value, .pd-result-desc,
         .pd-kpis, .pd-kpi-label, .pd-kpi-value, .pd-kpi-sub,
@@ -93,7 +93,7 @@ def _inject_css():
         .pd-track, .pd-marker, .pd-marker::after, .pd-legend,
         .pd-details, .pd-detail, .pd-detail-label, .pd-detail-value,
         .pd-detail-value code, .pd-footer {{
-            font-family: "Times New Roman", Times, serif !important;
+            font-family: Be Vietnam Pro, sans-serif !important;
         }}
 
         /* Streamlit form: chỉ áp dụng cho nội dung chữ, không ghi đè icon */
@@ -104,7 +104,7 @@ def _inject_css():
         [data-testid="stForm"] [data-baseweb="select"] [role="option"],
         [data-testid="stForm"] button:not([data-testid="stNumberInputStepUp"]):not([data-testid="stNumberInputStepDown"]),
         [data-testid="stAlert"] p {{
-            font-family: "Times New Roman", Times, serif !important;
+            font-family: Be Vietnam Pro, sans-serif !important;
         }}
 
         /* ---------- 6 ô nhập nền trắng ---------- */
@@ -122,7 +122,7 @@ def _inject_css():
         }}
 
         .pd-section {{
-            font-family: "Times New Roman", Times, serif !important;
+            font-family: Be Vietnam Pro, sans-serif !important;
             color: {INK};
             font-size: 1.28rem;
             font-weight: 700;
@@ -210,7 +210,7 @@ def _inject_css():
         }}
 
         .pd-result-value {{
-            font-family: "Times New Roman", Times, serif !important;
+            font-family: Be Vietnam Pro, sans-serif !important;
             font-size: 1.75rem;
             font-weight: 800;
             letter-spacing: -.02em;
@@ -261,7 +261,7 @@ def _inject_css():
         }}
 
         .pd-kpi-value {{
-            font-family: "Times New Roman", Times, serif !important;
+            font-family: Be Vietnam Pro, sans-serif !important;
             color: {INK};
             font-size: 1.9rem;
             font-weight: 800;
@@ -398,14 +398,14 @@ def _inject_css():
 
 /* Tiêu đề chính */
 .pd-section {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     font-size: 30px !important;
     font-weight: 700 !important;
 }}
 
 /* Mô tả */
 .pd-caption {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     font-size: 20px !important;
     line-height: 1.5 !important;
 }}
@@ -414,7 +414,7 @@ def _inject_css():
 .pd-step,
 .pd-step .pd-step-text,
 .pd-step .pd-step-num {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     font-size: 20px !important;
     font-weight: 700 !important;
     letter-spacing: 0 !important;
@@ -423,7 +423,7 @@ def _inject_css():
 
 /* Nhãn của 6 trường nhập */
 [data-testid="stForm"] label p {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     font-size: 20px !important;
     font-weight: 600 !important;
 }}
@@ -432,7 +432,7 @@ def _inject_css():
 /* Nội dung bên trong các ô nhập: 16px */
 [data-testid="stForm"] input,
 [data-testid="stForm"] input::placeholder {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     font-size: 16px !important;
     font-weight: 400 !important;
 }}
@@ -442,7 +442,7 @@ def _inject_css():
 [data-baseweb="select"] [role="combobox"],
 [data-testid="stForm"]
 [data-baseweb="select"] [role="combobox"] * {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     font-size: 16px !important;
     font-weight: 400 !important;
 }}
@@ -451,7 +451,7 @@ def _inject_css():
 /* Nút phân tích */
 [data-testid="stFormSubmitButton"] button,
 [data-testid="stFormSubmitButton"] button p {{
-    font-family: "Times New Roman", Times, serif !important;
+    font-family: Be Vietnam Pro, sans-serif !important;
     font-size: 20px !important;
     font-weight: 700 !important;
     line-height: 1.4 !important;
@@ -481,6 +481,28 @@ def _inject_css():
         .pd-shap-toggle:hover {{ text-decoration: underline; }}
         .pd-shap-details summary:focus-visible {{ outline: 2px solid #94A3B8; outline-offset: 4px; }}
 
+
+        .pd-section {{font-size:24px !important;margin-top:10px !important;}}
+        .pd-caption {{font-size:15px !important;}}
+        .pd-step {{background:transparent !important;padding:3px 0 !important;text-transform:none !important;}}
+        .pd-step .pd-step-text {{font-size:17px !important;}}
+        .pd-step-num {{font-size:18px !important;background:#E3EEFF !important;}}
+        .st-key-pd_form_card {{background:white;border:1px solid #E1E8F3;border-radius:16px;padding:18px 24px;}}
+        .st-key-pd_form_card label p {{font-size:15px !important;}}
+        .st-key-pd_form_card [data-testid="stFormSubmitButton"] button {{background:#1967D2 !important;border-radius:9px !important;min-height:48px;}}
+        .st-key-pd_form_card [data-testid="stFormSubmitButton"] button p {{font-size:16px !important;}}
+        .st-key-pd_form_card [data-baseweb="select"] > div, .st-key-pd_form_card [data-testid="stNumberInput"] input {{min-height:44px;}}
+        .st-key-pd_form_card [data-testid="stFormSubmitButton"] button p::before {{content:"⌕";margin-right:8px;font-size:20px;}}
+        .st-key-pd_form_card hr {{margin:8px 0 !important;}}
+        .st-key-pd_form_card {{background:transparent !important;border:0 !important;padding:0 !important;}}
+        .st-key-pd_customer, .st-key-pd_transaction {{background:#FFFFFF;border:1px solid #E1E8F3;border-radius:16px;padding:20px;min-height:350px;}}
+        .st-key-pd_form_card .pd-step {{background:#E0EAFC !important;border-radius:10px;padding:14px !important;display:flex;align-items:center;gap:12px;}}
+        .st-key-pd_form_card .pd-step-num {{background:#1967D2 !important;color:white !important;width:40px;height:40px;display:grid;place-items:center;flex-shrink:0;}}
+        .pd-group-sub {{font-size:12px;color:#54739A;font-weight:400;margin-top:5px;}}
+        .st-key-pd_form_card [data-baseweb="select"] > div, .st-key-pd_form_card [data-baseweb="input"], .st-key-pd_form_card input {{background:#F8FAFD !important;}}
+        .st-key-pd_form_card [data-testid="stFormSubmitButton"] {{display:flex !important;justify-content:center !important;width:100% !important;margin-top:12px;}}
+        .st-key-pd_form_card [data-testid="stFormSubmitButton"] button {{width:100% !important;min-width:0;max-width:none !important;padding:10px 24px;margin-inline:0 !important;justify-content:center !important;}}
+        .pd-verdict {{display:flex;align-items:center;gap:20px;background:white;border:1px solid #E1E8F3;border-radius:16px;padding:24px;font-family:'Be Vietnam Pro',sans-serif;}}
         </style>
         """,
         unsafe_allow_html=True,
@@ -492,8 +514,8 @@ def _step_title(num: str, text: str):
     st.markdown(
         f"""
         <div class="pd-step">
-            <span class="pd-step-num">{html.escape(num)}</span>
-            <span class="pd-step-text">{html.escape(text)}</span>
+            <span class="pd-step-num"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>' if num == "01" else '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>'}</svg></span>
+            <div><span class="pd-step-text">{html.escape(text)}</span><div class="pd-group-sub">{'Đặc điểm và thời điểm giao dịch' if num == "01" else 'Đơn vị, số tiền và danh mục'}</div></div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -534,13 +556,13 @@ def _render_shap_chart(rows, content):
             f'<span><b>{_esc(name)}</b> — {_esc(value)}</span>'
             f'<b style="color:{color}">{score_text} ({direction})</b></div>'
             f'<div role="img" aria-label="{_esc(name)}: {score_text} ({direction})" '
-            f'style="position:relative;height:16px;background:#E8EFF7;border-radius:5px;overflow:hidden">'
+            f'style="position:relative;height:16px;background:#EDF1F7;border-radius:5px;overflow:hidden">'
             f'<div style="position:absolute;left:{left:.8f}%;width:{width:.8f}%;height:100%;background:{color};border-radius:4px"></div>'
             f'<div style="position:absolute;left:50%;top:0;height:100%;width:1px;background:#94A3B8"></div>'
             f'</div></div>'
         )
     chart = (
-        f'<div style="font-family:Times New Roman,serif;font-size:18px;line-height:1.5;color:{INK};background:white;border:1px solid {LINE};border-radius:8px;padding:20px">'
+        f'<div style="font-family:Be Vietnam Pro, sans-serif;font-size:18px;line-height:1.5;color:{INK};background:white;border:1px solid {LINE};border-radius:16px;padding:24px">'
         f'<div style="display:flex;flex-wrap:wrap;gap:20px;font-weight:bold">'
         f'<span style="color:{SAFE_DEEP}">■ Giảm nghi ngờ</span>'
         f'<span style="color:{FRAUD_DEEP}">■ Tăng nghi ngờ</span></div>'
@@ -548,7 +570,7 @@ def _render_shap_chart(rows, content):
         + '<details class="pd-shap-details"><summary>'
         + '<span class="pd-shap-note">Giá trị SHAP trên thang log-odds, không phải phần trăm xác suất. Độ dài thanh thể hiện độ lớn đóng góp trên cùng thang đo của giao dịch.</span>'
         + '<span class="pd-shap-toggle">Xem chi tiết</span></summary>'
-        + f'<div style="margin-top:16px;border-top:1px solid {LINE};padding-top:16px;font-family:Times New Roman,serif;font-size:20px;line-height:1.6;color:{INK}">{content}</div></details></div>'
+        + f'<div style="margin-top:16px;border-top:1px solid {LINE};padding-top:16px;font-family:Be Vietnam Pro, sans-serif;font-size:16px;line-height:1.6;color:{INK}">{content}</div></details></div>'
     )
     st.markdown(chart, unsafe_allow_html=True)
 
@@ -716,82 +738,71 @@ def predict_page():
         "Cung cấp đầy đủ thông tin để hệ thống thực hiện phân tích.",
     )
 
-    with st.container(border=True):
+    with st.container(border=False, key="pd_form_card"):
 
-        with st.form("prediction_form", clear_on_submit=False):
+        with st.form("prediction_form", clear_on_submit=False, border=False):
 
-            _step_title("01", "Khách hàng và thời điểm")
+            left, right = st.columns(2, gap="medium")
+            with left:
+                with st.container(key="pd_customer"):
+                    _step_title("01", "Thông tin khách hàng")
+                    step = st.number_input(
+                        "Thời điểm giao dịch (Step)",
+                        min_value=0,
+                        value=None,
+                        step=1,
+                        help="Thời điểm giao dịch theo dữ liệu đầu vào của hệ thống.",
+                        key="predict_step",
+                    )
 
-            col1, col2, col3 = st.columns(3, gap="large")
+                    age = st.selectbox(
+                        "Nhóm tuổi",
+                        options=list(AGE_LABELS.keys()),
+                        format_func=lambda x: AGE_LABELS[x].split("(", 1)[-1].rstrip(")"),
+                        help="Chọn nhóm tuổi tương ứng theo bộ dữ liệu BankSim.",
+                        key="predict_age",
+                    )
 
-            with col1:
-                step = st.number_input(
-                    "Step (thời điểm giao dịch)",
-                    min_value=0,
-                    value=None,
-                    step=1,
-                    help="Thời điểm giao dịch theo dữ liệu đầu vào của hệ thống.",
-                    key="predict_step",
-                )
+                    gender = st.selectbox(
+                        "Giới tính",
+                        options=list(GENDER_LABELS.keys()),
+                        format_func=lambda x: GENDER_LABELS[x].split("(", 1)[-1].rstrip(")"),
+                        help="Chọn mã giới tính theo bộ dữ liệu.",
+                        key="predict_gender",
+                    )
 
-            with col2:
-                age = st.selectbox(
-                    "Nhóm tuổi",
-                    options=list(AGE_LABELS.keys()),
-                    format_func=lambda x: AGE_LABELS[x],
-                    help="Chọn nhóm tuổi tương ứng theo bộ dữ liệu BankSim.",
-                    key="predict_age",
-                )
+            with right:
+                with st.container(key="pd_transaction"):
+                    _step_title("02", "Chi tiết giao dịch")
+                    merchant = st.selectbox(
+                        "Mã Merchant",
+                        options=merchant_options,
+                        index=0,
+                        help=(
+                            "Chọn mã đơn vị chấp nhận giao dịch "
+                            "trong bộ dữ liệu BankSim."
+                        ),
+                        key="predict_merchant_select",
+                    )
 
-            with col3:
-                gender = st.selectbox(
-                    "Giới tính",
-                    options=list(GENDER_LABELS.keys()),
-                    format_func=lambda x: GENDER_LABELS[x],
-                    help="Chọn mã giới tính theo bộ dữ liệu.",
-                    key="predict_gender",
-                )
+                    amount = st.number_input(
+                        "Số tiền giao dịch",
+                        min_value=0.0,
+                        value=None,
+                        step=10.0,
+                        format="%.2f",
+                        help="Giá trị giao dịch cần phân tích.",
+                        key="predict_amount",
+                    )
 
-            st.divider()
-
-            _step_title("02", "Chi tiết giao dịch")
-
-            col1, col2, col3 = st.columns(3, gap="large")
-
-            with col1:
-                merchant = st.selectbox(
-                    "Mã Merchant",
-                    options=merchant_options,
-                    index=0,
-                    help=(
-                        "Chọn mã đơn vị chấp nhận giao dịch "
-                        "trong bộ dữ liệu BankSim."
-                    ),
-                    key="predict_merchant_select",
-                )
-
-            with col2:
-                amount = st.number_input(
-                    "Số tiền giao dịch",
-                    min_value=0.0,
-                    value=None,
-                    step=10.0,
-                    format="%.2f",
-                    help="Giá trị giao dịch cần phân tích.",
-                    key="predict_amount",
-                )
-
-            with col3:
-                category = st.selectbox(
-                    "Danh mục giao dịch",
-                    options=CATEGORIES,
-                    index=12,
-                    format_func=lambda x: CATEGORY_LABELS.get(x, x),
-                    help="Chọn danh mục tương ứng với giao dịch.",
-                    key="predict_category",
-                )
-
-            st.write("")
+                    category = st.selectbox(
+                        "Danh mục giao dịch",
+                        options=CATEGORIES,
+                        index=12,
+                        format_func=lambda x: CATEGORY_LABELS.get(x, x).split("(", 1)[-1].rstrip(")"),
+                        help="Chọn danh mục tương ứng với giao dịch.",
+                        key="predict_category",
+                    )
 
             submitted = st.form_submit_button(
                 "Phân tích giao dịch",
@@ -920,41 +931,12 @@ def predict_page():
         label = prediction["predicted_label"]
         threshold = prediction["threshold"]
 
-        probability_percent = probability * 100
-        threshold_percent = threshold * 100
         is_fraud = label == 1
-        tone = "fraud" if is_fraud else "safe"
-
-        st.write("")
-        _section("Kết quả phân tích", "Kết luận của mô hình XGBoost cho giao dịch vừa nhập.")
-
-        # -------- Banking Admin result card --------
-        color = FRAUD if is_fraud else SAFE
-        surface = FRAUD_SOFT if is_fraud else SAFE_SOFT
+        color = FRAUD_DEEP if is_fraud else SAFE_DEEP
+        surface = "#FCE5EB" if is_fraud else "#DDF5ED"
         verdict = "Giao dịch có dấu hiệu gian lận" if is_fraud else "Giao dịch bình thường"
-        desc = ("Xác suất dự đoán lớn hơn hoặc bằng ngưỡng phân loại của mô hình."
-                if is_fraud else "Xác suất dự đoán nhỏ hơn ngưỡng phân loại của mô hình.")
-        st.markdown(
-            f"""
-            <div style="font-family:'Times New Roman',Times,serif;background:{surface};border:1px solid {color}55;border-radius:8px;padding:24px;color:{INK}">
-                <div style="font-size:28px;font-weight:bold;color:{color};margin-bottom:20px">{'!' if is_fraud else '✓'} &nbsp;{verdict}</div>
-                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
-                    <div><div style="font-size:18px;color:{MUTED}">Xác suất dự đoán gian lận</div><div style="font-size:36px;font-weight:bold;color:{color}">{_format_probability(probability)}</div></div>
-                    <div><div style="font-size:18px;color:{MUTED}">Ngưỡng phân loại</div><div style="font-size:36px;font-weight:bold;color:#173B66">{_format_probability(threshold)}</div></div>
-                </div>
-                <div style="height:12px;background:#FFFFFF;border-radius:6px;position:relative;margin:18px 0;overflow:hidden">
-                    <div style="height:100%;width:{probability_percent:.8f}%;background:{color}"></div>
-                    <div style="position:absolute;left:{threshold_percent:.8f}%;top:0;height:100%;width:2px;background:#173B66"></div>
-                </div>
-                <div style="font-size:18px;color:{color}">{desc}</div>
-            </div>
-            """, unsafe_allow_html=True,
-        )
-
-        st.info(
-            "Lưu ý: Xác suất là mức độ dự đoán của mô hình, không phải bằng chứng "
-            "xác nhận giao dịch thực sự gian lận. Kết quả cần được xem xét cùng "
-            "các biện pháp kiểm tra khác."
-        )
+        _section("Kết quả phân tích")
+        mark = '<path d="M12 8v5m0 3h.01"/>' if is_fraud else '<path d="m7 12 3 3 7-7"/>'
+        st.markdown(f"""<div class="pd-verdict"><div style="background:{surface};color:{color};width:72px;height:72px;border-radius:50%;display:grid;place-items:center;flex-shrink:0"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 6v6c0 5-5 9-9 10-4-1-9-5-9-10V6z"/>{mark}</svg></div><div><div style="font-size:24px;font-weight:700;color:{color}">{verdict}</div><div style="font-size:16px;color:{MUTED};margin-top:6px">Kết quả dự đoán từ mô hình XGBoost</div></div></div>""", unsafe_allow_html=True)
 
         _render_shap(prediction.get("explanation"), probability, threshold, label)
