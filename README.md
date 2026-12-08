@@ -1,4 +1,4 @@
-
+<img width="920" height="595" alt="image" src="https://github.com/user-attachments/assets/47f5789d-785f-474b-8835-ec87c128256c" /><img width="920" height="595" alt="image" src="https://github.com/user-attachments/assets/b11df3a9-0aa5-4ac0-a9fa-b5b63f3b9eab" /><img width="920" height="595" alt="image" src="https://github.com/user-attachments/assets/eea7080e-b011-47c2-8334-b95c2f252e2b" />
 # XÂY DỰNG PHẦN MỀM PHÁT HIỆN GIAN LẬN TRONG GIAO DỊCH TÀI CHÍNH BẰNG MACHINE LEARNING VÀ DEEP LEARNING
 
 # PHẦN I. HƯỚNG DẪN CÀI ĐẶT
@@ -38,21 +38,11 @@ Phần mềm được xây dựng theo kiến trúc Frontend – Backend, sử d
 
 ### 1.3. Kiến trúc hệ thống
 
-```mermaid
-flowchart TD
-    U[Người dùng] <--> F[Frontend - Streamlit]
-    F <-->|REST API| B[Backend - FastAPI]
-    B <--> D[(PostgreSQL - Supabase)]
-    B <--> A
-
-    subgraph A[AI Service]
-        P[Tiền xử lý dữ liệu]
-        M[Mô hình XGBoost]
-        S[Giải thích TreeSHAP]
-        P --> M
-        M --> S
-    end
-```
+Người dùng: Tương tác với hệ thống thông qua giao diện Web để gửi yêu cầu kiểm tra giao dịch và xem kết quả phát hiện gian lận.
+Giao diện Web: Tiếp nhận thao tác của người dùng, gửi yêu cầu đến Backend API và hiển thị kết quả xử lý được trả về.
+Backend API: Đóng vai trò trung gian, tiếp nhận và xử lý yêu cầu từ giao diện Web, thực hiện truy vấn hoặc lưu trữ dữ liệu trong PostgreSQL, đồng thời gửi dữ liệu đến AI Service để nhận kết quả dự đoán.
+PostgreSQL Database: Là cơ sở dữ liệu dùng để lưu trữ và quản lý thông tin của hệ thống, hỗ trợ Backend API truy xuất và cập nhật dữ liệu khi cần thiết.
+AI Service: Tiếp nhận dữ liệu từ Backend API, sử dụng mô hình đã huấn luyện để phân tích và dự đoán khả năng gian lận của giao dịch, sau đó trả kết quả về Backend API.
 
 ### 1.4. Kết quả thực nghiệm
 
