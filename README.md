@@ -37,7 +37,7 @@ Phần mềm được xây dựng theo kiến trúc Frontend – Backend, sử d
 
 ### 1.3. Kiến trúc hệ thống
 
-<img width="920" height="595" alt="image" src="https://github.com/user-attachments/assets/47f5789d-785f-474b-8835-ec87c128256c" /><img width="920" height="595" alt="image" src="https://github.com/user-attachments/assets/b11df3a9-0aa5-4ac0-a9fa-b5b63f3b9eab" /><img width="920" height="595" alt="image" src="https://github.com/user-attachments/assets/eea7080e-b011-47c2-8334-b95c2f252e2b" />
+<img width="920" height="595" alt="image" src="https://github.com/user-attachments/assets/47f5789d-785f-474b-8835-ec87c128256c" />
 
 ### 1.4. Kết quả thực nghiệm
 
